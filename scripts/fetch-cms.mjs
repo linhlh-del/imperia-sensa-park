@@ -104,21 +104,26 @@ async function localize(src) {
 }
 
 let count = 0;
-try {
-  for (const v of Object.values(content.images || {})) {
+/* ảnh trong một khối nội dung (chung, hoặc lớp riêng sites["<domain>"]): images, seo[*].ogImage, ảnh trong lists */
+async function localizeTree(c) {
+  for (const v of Object.values(c?.images || {})) {
     if (v?.src) { v.src = await localize(v.src); count += 1; }
   }
-  for (const v of Object.values(content.seo || {})) {
-    if (v?.ogImage?.src) { v.ogImage.src = await localize(v.ogImage.src); count += 1; }
+  for (const page of Object.values(c?.seo || {})) {
+    if (page?.ogImage?.src) { page.ogImage.src = await localize(page.ogImage.src); count += 1; }
   }
   /* danh sách thêm/bớt được (gallery, tiện ích…): lists[key] = [{ <trường ảnh>: { src } … }] */
-  for (const items of Object.values(content.lists || {})) {
+  for (const items of Object.values(c?.lists || {})) {
     for (const item of Array.isArray(items) ? items : []) {
       for (const v of Object.values(item || {})) {
         if (v && typeof v === 'object' && typeof v.src === 'string') { v.src = await localize(v.src); count += 1; }
       }
     }
   }
+}
+try {
+  await localizeTree(content);
+  for (const site of Object.values(content.sites || {})) await localizeTree(site);
 } catch (e) {
   fail(e.message);
 }
@@ -131,6 +136,7 @@ writeStatus({
   texts: Object.keys(content.texts || {}).length,
   images: count,
   lists: Object.keys(content.lists || {}).length,
+  sites: Object.keys(content.sites || {}).length,
   empty: Object.keys(content).length === 0,
 });
 console.log(`[cms] Đã lấy nội dung "${project}": ${Object.keys(content.texts || {}).length} chữ, ${count} ảnh.`);

@@ -13,9 +13,11 @@ import { FILTERS, GALLERY_ITEMS } from '../data/dataAmenities';
 import UI from './ui';
 import { applyList, inLists } from './lists-core';
 import { CMS_LISTS } from './lists';
+import { resolveSiteContent, siteHost } from './site-content';
 
 const files = import.meta.glob('../generated/cms-content.json', { eager: true, import: 'default' });
-export const cms = Object.values(files)[0] || {};
+/* nội dung chung + lớp riêng của domain đang build (VITE_SITE_URL trong sites/<domain>/site.env) */
+export const cms = resolveSiteContent(Object.values(files)[0] || {}, siteHost(import.meta.env?.VITE_SITE_URL));
 
 /* site chỉ có tiếng Việt: giá trị là chuỗi (hoặc { vi }) */
 const pick = (v) => (v == null ? undefined : typeof v === 'string' ? v : v.vi || undefined);
