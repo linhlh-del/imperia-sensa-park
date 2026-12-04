@@ -15,7 +15,7 @@ import {
   formatDate,
 } from "../services/newsService";
 import { useEffect, useState } from "react";
-import { tx } from "../cms/content";
+import { L, tx } from "../cms/content";
 
 function StateShell({ children, onLead }) {
   return (
@@ -39,7 +39,7 @@ export default function NewsPage({ onLead }) {
         console.error("Lỗi tải danh sách tin tức:", err);
         if (!cancelled)
           setFetchError(
-            "Không tải được danh sách tin tức. Vui lòng thử lại sau.",
+            L("Không tải được danh sách tin tức. Vui lòng thử lại sau."),
           );
       });
     return () => {
@@ -50,7 +50,7 @@ export default function NewsPage({ onLead }) {
   if (!articles && !fetchError) {
     return (
       <StateShell onLead={onLead}>
-        <p className="text-center text-imperia-black/60">Đang tải tin tức...</p>
+        <p className="text-center text-imperia-black/60">{L("Đang tải tin tức...")}</p>
       </StateShell>
     );
   }
@@ -65,7 +65,7 @@ export default function NewsPage({ onLead }) {
     return (
       <StateShell onLead={onLead}>
         <p className="text-center text-imperia-black/60">
-          Chưa có bài viết nào.
+          {L("Chưa có bài viết nào.")}
         </p>
       </StateShell>
     );
@@ -131,7 +131,7 @@ export default function NewsPage({ onLead }) {
                 to={getHref(featured.id)}
                 className="btn-base btn-primary mt-6 w-fit"
               >
-                Đọc bài viết
+                {L("Đọc bài viết")}
               </Link>
             </div>
           </article>
@@ -208,7 +208,7 @@ export default function NewsPage({ onLead }) {
                   to={getHref(item.id)}
                   className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-imperia-primary hover:text-imperia-secondary"
                 >
-                  Xem chi tiết →
+                  {L("Xem chi tiết →")}
                 </Link>
               </div>
             </article>

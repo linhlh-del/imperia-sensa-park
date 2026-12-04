@@ -2,7 +2,7 @@ import { pushEvent } from "../../lib/gtm";
 import { useMemo, useState } from "react";
 import Button from "../ui/Button";
 import SectionHeading from "../ui/SectionHeading";
-import { t } from "../../cms/content";
+import { L, LANG, t } from "../../cms/content";
 
 /* ------------------------------------------------------------------
    Công cụ ước tính khoản vay mua căn hộ (tính toán thuần JS, không gọi API).
@@ -14,10 +14,12 @@ import { t } from "../../cms/content";
 
 const DEFAULTS = { price: 3, loanPercent: 70, rate: 9, years: 20 };
 
-const formatVnd = (value) => `${Math.round(value).toLocaleString("vi-VN")} đ`;
+/* domain tiếng Anh: số theo en-US, đơn vị qua L() ("đ" → "VND", "tỷ" → "bn"); domain tiếng Việt giữ nguyên vi-VN */
+const NUM_LOCALE = LANG === "en" ? "en-US" : "vi-VN";
+const formatVnd = (value) => `${Math.round(value).toLocaleString(NUM_LOCALE)} ${L("đ")}`;
 
 const formatBillion = (value) =>
-  `${(value / 1e9).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} tỷ`;
+  `${(value / 1e9).toLocaleString(NUM_LOCALE, { maximumFractionDigits: 2 })} ${L("tỷ")}`;
 
 function calcLoan({ price, loanPercent, rate, years }) {
   const priceVnd = price * 1e9;
@@ -136,8 +138,8 @@ export default function LoanCalculator({ onLead }) {
           <div className="grid gap-[clamp(6px,1.4svh,20px)] rounded-[24px] border border-imperia-primary/10 bg-imperia-cream p-[clamp(16px,2.8svh,32px)]">
             <Field
               id="calc-price"
-              label="Giá căn hộ"
-              unit="tỷ"
+              label={L("Giá căn hộ")}
+              unit={L("tỷ")}
               min={1}
               max={15}
               step={0.1}
@@ -146,7 +148,7 @@ export default function LoanCalculator({ onLead }) {
             />
             <Field
               id="calc-loan"
-              label="Tỷ lệ vay"
+              label={L("Tỷ lệ vay")}
               unit="%"
               min={0}
               max={80}
@@ -156,8 +158,8 @@ export default function LoanCalculator({ onLead }) {
             />
             <Field
               id="calc-rate"
-              label="Lãi suất"
-              unit="%/năm"
+              label={L("Lãi suất")}
+              unit={L("%/năm")}
               min={0}
               max={20}
               step={0.1}
@@ -166,8 +168,8 @@ export default function LoanCalculator({ onLead }) {
             />
             <Field
               id="calc-years"
-              label="Thời hạn vay"
-              unit="năm"
+              label={L("Thời hạn vay")}
+              unit={L("năm")}
               min={1}
               max={35}
               step={1}
@@ -184,23 +186,23 @@ export default function LoanCalculator({ onLead }) {
             aria-live="polite"
           >
             <dl className="grid flex-1 content-evenly gap-[clamp(8px,1.4svh,16px)] text-sm md:text-[15px]">
-              <ResultRow label="Vốn tự có cần chuẩn bị" value={formatBillion(result.equity)} secondary open={detail} />
-              <ResultRow label="Số tiền vay" value={formatBillion(result.principal)} secondary open={detail} />
+              <ResultRow label={L("Vốn tự có cần chuẩn bị")} value={formatBillion(result.equity)} secondary open={detail} />
+              <ResultRow label={L("Số tiền vay")} value={formatBillion(result.principal)} secondary open={detail} />
               <ResultRow
-                label="Trả tháng đầu"
-                hint="Gốc đều, lãi giảm dần"
+                label={L("Trả tháng đầu")}
+                hint={L("Gốc đều, lãi giảm dần")}
                 value={formatVnd(result.firstMonth)}
                 strong
               />
               <ResultRow
-                label="Trả đều mỗi tháng"
-                hint="Niên kim — cố định cả kỳ"
+                label={L("Trả đều mỗi tháng")}
+                hint={L("Niên kim — cố định cả kỳ")}
                 value={formatVnd(result.annuity)}
                 strong
               />
               <ResultRow
-                label="Tổng lãi"
-                hint="Gốc đều / niên kim"
+                label={L("Tổng lãi")}
+                hint={L("Gốc đều / niên kim")}
                 value={`${formatBillion(result.decliningInterest)} / ${formatBillion(result.annuityInterest)}`}
                 last
                 secondary
@@ -213,7 +215,7 @@ export default function LoanCalculator({ onLead }) {
               aria-expanded={detail}
               className="mt-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-bold text-imperia-cream underline-offset-4 hover:underline md:hidden"
             >
-              {detail ? "Thu gọn" : "Xem chi tiết khoản vay"}
+              {detail ? L("Thu gọn") : L("Xem chi tiết khoản vay")}
               <span aria-hidden="true" className={`transition-transform ${detail ? "rotate-180" : ""}`}>⌄</span>
             </button>
             <div className="mt-auto pt-[clamp(10px,2svh,24px)]">

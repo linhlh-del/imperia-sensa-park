@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
 import Button from "../ui/Button";
-import { site, t } from "../../cms/content";
+import { L, site, t } from "../../cms/content";
 
 /* Scroll-spy: section nào đang chiếm vùng giữa màn hình → mục menu tương ứng sáng lên */
 function useScrollSpy(ids) {
@@ -34,13 +34,13 @@ export default function Header({ onLead }) {
   const menuRef = useRef(null);
   useModalFocus(open, menuRef, () => setOpen(false));
   const links = [
-    ["tong-quan", "Tổng quan"],
-    ["vi-tri", "Vị trí"],
-    ["tien-ich", "Tiện ích"],
-    ["mat-bang", "Mặt bằng"],
-    ["chinh-sach-ban-hang", "CSBH"],
-    ["tin-tuc", "Tin tức"],
-    ["lien-he", "Liên hệ"],
+    ["tong-quan", L("Tổng quan")],
+    ["vi-tri", L("Vị trí")],
+    ["tien-ich", L("Tiện ích")],
+    ["mat-bang", L("Mặt bằng")],
+    ["chinh-sach-ban-hang", L("CSBH")],
+    ["tin-tuc", L("Tin tức")],
+    ["lien-he", L("Liên hệ")],
   ];
   const active = useScrollSpy(links.map(([id]) => id));
   useEffect(() => {
@@ -57,7 +57,7 @@ export default function Header({ onLead }) {
         <div className="container-page flex h-full items-center justify-between gap-8">
           <Brand />
           <nav
-            aria-label="Điều hướng chính"
+            aria-label={L("Điều hướng chính")}
             className="hidden items-center gap-6 text-sm text-white lg:flex xl:gap-7"
           >
             {links.map(([id, label]) => (
@@ -85,10 +85,10 @@ export default function Header({ onLead }) {
               onClick={onLead}
               className="btn-base btn-light !min-h-10 !px-4 !text-[13px] uppercase tracking-[.08em]"
             >
-              Tư vấn
+              {L("Tư vấn")}
             </button>
           <button
-            aria-label="Mở menu"
+            aria-label={L("Mở menu")}
             aria-expanded={open}
             onClick={() => setOpen(true)}
             className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/5 lg:hidden"
@@ -108,7 +108,7 @@ export default function Header({ onLead }) {
         ref={menuRef}
         role="dialog"
         aria-modal={open ? true : undefined}
-        aria-label="Menu điều hướng"
+        aria-label={L("Menu điều hướng")}
         inert={!open ? true : undefined}
         className={`fixed right-0 top-0 z-[1100] flex h-dvh w-[min(88vw,390px)] flex-col overflow-y-auto bg-gradient-to-br from-imperia-background-dark to-imperia-background-light p-6 text-white shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
       >
@@ -116,7 +116,7 @@ export default function Header({ onLead }) {
           <Brand />
           <button
             onClick={close}
-            aria-label="Đóng menu"
+            aria-label={L("Đóng menu")}
             className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/5 text-2xl"
           >
             ×
@@ -144,7 +144,7 @@ export default function Header({ onLead }) {
             href={site.contact.hotlineHref}
             className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 text-sm font-bold"
           >
-            Gọi hotline
+            {L("Gọi hotline")}
           </a>
           <a
             href={site.contact.zaloUrl}

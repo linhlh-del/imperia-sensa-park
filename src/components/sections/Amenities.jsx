@@ -7,8 +7,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Image from "../ui/Image";
-import { img, t, tx } from "../../cms/content";
-import { AMENITIES, AMENITY_GROUPS } from "../../data/amenitiesMap";
+import { img, L, Lx, t, tx } from "../../cms/content";
+import { AMENITIES as RAW_AMENITIES, AMENITY_GROUPS as RAW_GROUPS } from "../../data/amenitiesMap";
+
+const AMENITIES = L.deep(RAW_AMENITIES);
+const AMENITY_GROUPS = L.deep(RAW_GROUPS);
 
 const MAP_DEFAULT = "/assets/responsive/utility-1920.webp";
 const mapSrc = img("amenities.map", MAP_DEFAULT);
@@ -64,7 +67,7 @@ export default function Amenities({ id = "tien-ich" }) {
     <section id={id} data-section="amenities-map" className="amx">
       <div className="container-page">
         <header className="amx-head">
-          <p className="amx-eyebrow">{tx("amenities.eyebrow", "Hệ tiện ích nội khu")} · {AMENITIES.length} tiện ích</p>
+          <p className="amx-eyebrow">{tx("amenities.eyebrow", "Hệ tiện ích nội khu")} · {Lx("{n} tiện ích", { n: AMENITIES.length })}</p>
           <h2 className="amx-title">{t("amenities.title")}</h2>
           <p className="amx-lead">{t("amenities.subtitle")}</p>
         </header>
@@ -101,14 +104,14 @@ export default function Amenities({ id = "tien-ich" }) {
             </div>
           </div>
 
-          <aside className="amx-panel" aria-label="Danh sách tiện ích">
-            <p className="amx-panel-title"><span>Danh sách tiện ích</span><span>{items.length}</span></p>
-            <div className="amx-filter" role="group" aria-label="Lọc nhóm tiện ích">
+          <aside className="amx-panel" aria-label={L("Danh sách tiện ích")}>
+            <p className="amx-panel-title"><span>{L("Danh sách tiện ích")}</span><span>{items.length}</span></p>
+            <div className="amx-filter" role="group" aria-label={L("Lọc nhóm tiện ích")}>
               <button type="button" aria-pressed={group === "all"} onClick={() => setGroup("all")}>
-                <i className="is-all" aria-hidden="true" />Tất cả
+                <i className="is-all" aria-hidden="true" />{L("Tất cả")}
               </button>
               {AMENITY_GROUPS.map((g) => (
-                <button key={g.key} type="button" aria-pressed={group === g.key} onClick={() => setGroup(g.key)} title={`${g.label} · ${COUNT[g.key]} tiện ích`}>
+                <button key={g.key} type="button" aria-pressed={group === g.key} onClick={() => setGroup(g.key)} title={`${g.label} · ${L("{n} tiện ích", { n: COUNT[g.key] })}`}>
                   <i style={{ background: g.color }} aria-hidden="true" />{g.short}
                 </button>
               ))}
@@ -148,17 +151,17 @@ export default function Amenities({ id = "tien-ich" }) {
 
             {compact && pages > 1 && (
               <div className="amx-pager">
-                <button type="button" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} aria-label="Trang trước">←</button>
+                <button type="button" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} aria-label={L("Trang trước")}>←</button>
                 <span aria-live="polite">{page + 1} / {pages}</span>
-                <button type="button" onClick={() => setPage((p) => Math.min(pages - 1, p + 1))} disabled={page === pages - 1} aria-label="Trang sau">→</button>
+                <button type="button" onClick={() => setPage((p) => Math.min(pages - 1, p + 1))} disabled={page === pages - 1} aria-label={L("Trang sau")}>→</button>
               </div>
             )}
           </aside>
         </div>
 
         <div className="amx-actions">
-          <Link to="/tien-ich" className="btn-base btn-primary">Chi tiết hệ tiện ích →</Link>
-          <a href="#hinhanh" className="btn-base btn-outline">Xem ảnh tiện ích</a>
+          <Link to="/tien-ich" className="btn-base btn-primary">{L("Chi tiết hệ tiện ích →")}</Link>
+          <a href="#hinhanh" className="btn-base btn-outline">{L("Xem ảnh tiện ích")}</a>
         </div>
       </div>
     </section>

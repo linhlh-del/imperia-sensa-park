@@ -1,4 +1,5 @@
 import { firstTouch } from "./attribution";
+import { L } from "../cms/content";
 // src/lib/lead.js
 // Tiện ích dùng chung cho các form đăng ký: chuẩn hoá + kiểm tra số điện thoại
 // Việt Nam phía client (di động 10 số đầu 03/05/07/08/09, chấp nhận +84/84).
@@ -7,7 +8,7 @@ import { firstTouch } from "./attribution";
 export const APARTMENT_TYPES = ["Studio", "1PN+", "2PN", "3PN", "Duplex"];
 
 export const PHONE_ERROR =
-  "Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 số, vd: 0912 345 678).";
+  L("Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 số, vd: 0912 345 678).");
 
 /** Bỏ khoảng trắng, dấu chấm, gạch; đổi +84/84 về 0. */
 export function normalizeVnPhone(value = "") {
@@ -88,7 +89,7 @@ export async function sendLead(form) {
     ...firstTouch(),
   };
   if (!ENDPOINT) {
-    return { ok: false, error: "Biểu mẫu hiện chưa kết nối hệ thống tiếp nhận. Vui lòng gọi hotline để được hỗ trợ." };
+    return { ok: false, error: L("Biểu mẫu hiện chưa kết nối hệ thống tiếp nhận. Vui lòng gọi hotline để được hỗ trợ.") };
   }
   try {
     const res = await fetch(ENDPOINT, {

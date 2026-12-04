@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Button from "./Button";
 import { APARTMENT_TYPES, clearPhoneError } from "../../lib/lead";
 import FormExtras from "./FormExtras";
-import { img, site, t, tList } from "../../cms/content";
+import { img, L, site, t, tList } from "../../cms/content";
 
 /* ------------------------- Icon set (inline SVG) ------------------------- */
 const CheckIcon = () => (
@@ -112,7 +112,7 @@ export default function LeadPopup({
   onClose,
   onSubmit,
   formType = "popup",
-  address = `Imperia Sensa Park, ${site.contact.address.charAt(0).toLowerCase()}${site.contact.address.slice(1)}`,
+  address = L("Imperia Sensa Park, {a}", { a: `${site.contact.address.charAt(0).toLowerCase()}${site.contact.address.slice(1)}` }),
 }) {
   const ref = useRef(null);
 
@@ -127,7 +127,7 @@ export default function LeadPopup({
       role="presentation"
     >
       <button
-        aria-label="Đóng popup"
+        aria-label={L("Đóng popup")}
         className="absolute inset-0 bg-black/65 backdrop-blur-sm"
         onClick={onClose}
       />
@@ -141,7 +141,7 @@ export default function LeadPopup({
       >
         <button
           onClick={onClose}
-          aria-label="Đóng"
+          aria-label={L("Đóng")}
           className="absolute right-4 top-4 z-20 grid h-12 w-12 place-items-center rounded-full border border-imperia-primary/15 bg-white text-2xl text-imperia-primary"
         >
           ×
@@ -198,9 +198,9 @@ export default function LeadPopup({
                 required
                 name="name"
                 autoComplete="name"
-                aria-label="Họ và tên"
+                aria-label={L("Họ và tên")}
                 className="min-h-12 min-w-0 rounded-xl border border-imperia-primary/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-imperia-primary"
-                placeholder="Họ và tên *"
+                placeholder={L("Họ và tên *")}
               />
               <input
                 required
@@ -208,10 +208,10 @@ export default function LeadPopup({
                 name="phone"
                 inputMode="tel"
                 autoComplete="tel"
-                aria-label="Số điện thoại"
+                aria-label={L("Số điện thoại")}
                 onInput={clearPhoneError}
                 className="min-h-12 min-w-0 rounded-xl border border-imperia-primary/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-imperia-primary"
-                placeholder="Số điện thoại *"
+                placeholder={L("Số điện thoại *")}
               />
             </div>
 
@@ -219,12 +219,12 @@ export default function LeadPopup({
             <select
               name="apartmentType"
               defaultValue=""
-              aria-label="Nhu cầu: loại căn hộ quan tâm"
+              aria-label={L("Nhu cầu: loại căn hộ quan tâm")}
               className="min-h-12 min-w-0 cursor-pointer rounded-xl border border-imperia-primary/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-imperia-primary"
             >
-              <option value="">Nhu cầu: chọn loại căn hộ</option>
+              <option value="">{L("Nhu cầu: chọn loại căn hộ")}</option>
               {APARTMENT_TYPES.map((type) => (
-                <option key={type} value={type}>{type}</option>
+                <option key={type} value={type}>{L(type)}</option>
               ))}
             </select>
 

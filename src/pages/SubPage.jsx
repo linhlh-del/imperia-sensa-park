@@ -22,7 +22,7 @@ import Button from "../components/ui/Button";
 import { SUBPAGES } from "../lib/seo";
 import { clearPhoneError } from "../lib/lead";
 import FormExtras from "../components/ui/FormExtras";
-import { site, t, tx, txList } from "../cms/content";
+import { L, site, t, tx, txList } from "../cms/content";
 
 // tên file viết thường: Vercel (Linux) phân biệt hoa/thường, "sensa-A..." 404 dù macOS (dev) không báo lỗi
 const FLOOR_PLAN_IMAGES = {
@@ -50,18 +50,18 @@ function PriceSurveyForm({ onSubmit }) {
           className="relative grid gap-3 rounded-[24px] bg-white p-6 shadow-soft md:p-8"
         >
           <label htmlFor="survey-name" className="sr-only">
-            Họ và tên
+            {L("Họ và tên")}
           </label>
           <input
             id="survey-name"
             name="name"
             required
             autoComplete="name"
-            placeholder="Họ và tên *"
+            placeholder={L("Họ và tên *")}
             className={inputClass}
           />
           <label htmlFor="survey-phone" className="sr-only">
-            Số điện thoại
+            {L("Số điện thoại")}
           </label>
           <input
             id="survey-phone"
@@ -71,14 +71,14 @@ function PriceSurveyForm({ onSubmit }) {
             required
             autoComplete="tel"
             onInput={clearPhoneError}
-            placeholder="Số điện thoại *"
+            placeholder={L("Số điện thoại *")}
             className={inputClass}
           />
           <label htmlFor="survey-type" className="sr-only">
-            Loại căn quan tâm
+            {L("Loại căn quan tâm")}
           </label>
           <select id="survey-type" name="apartmentType" className={inputClass}>
-            <option value="">Loại căn quan tâm</option>
+            <option value="">{L("Loại căn quan tâm")}</option>
             <option>Studio</option>
             <option>1PN+</option>
             <option>2PN</option>
@@ -86,14 +86,14 @@ function PriceSurveyForm({ onSubmit }) {
             <option>Duplex</option>
           </select>
           <label htmlFor="survey-budget" className="sr-only">
-            Ngân sách dự kiến
+            {L("Ngân sách dự kiến")}
           </label>
           <select id="survey-budget" name="budget" className={inputClass}>
-            <option value="">Ngân sách dự kiến</option>
-            <option>Dưới 3 tỷ</option>
-            <option>3 – 5 tỷ</option>
-            <option>5 – 8 tỷ</option>
-            <option>Trên 8 tỷ</option>
+            <option value="">{L("Ngân sách dự kiến")}</option>
+            <option>{L("Dưới 3 tỷ")}</option>
+            <option>{L("3 – 5 tỷ")}</option>
+            <option>{L("5 – 8 tỷ")}</option>
+            <option>{L("Trên 8 tỷ")}</option>
           </select>
           <FormExtras />
           <Button type="submit">{t("lead.submit")}</Button>
@@ -109,7 +109,7 @@ const CONTENT = {
   "/faq": { intro: ["Các câu trả lời dưới đây giúp bạn tra cứu thông tin dự án và sử dụng bản đồ, mặt bằng, công cụ tính trả góp trên website."], render: () => null },
   "/vi-tri": {
     intro: [
-      `Imperia Sensa Park nằm ${site.contact.address.charAt(0).toLowerCase()}${site.contact.address.slice(1)}, kết nối trực tiếp đường Liên Phường.`,
+      L("Imperia Sensa Park nằm {a}, kết nối trực tiếp đường Liên Phường.", { a: `${site.contact.address.charAt(0).toLowerCase()}${site.contact.address.slice(1)}` }),
       "Từ dự án, cư dân di chuyển nhanh đến Khu Công nghệ cao TP.HCM, Khu liên hợp Thể dục Thể thao Quốc gia Rạch Chiếc, Trung tâm Hành chính Thủ Thiêm và hai sân bay quốc tế Tân Sơn Nhất, Long Thành.",
     ],
     render: () => <Location data={site.location} />,
@@ -170,9 +170,9 @@ export default function SubPage({ path, onLead, onSubmit }) {
     <>
       <Header onLead={onLead} />
       <main id="main-content" tabIndex={-1} className="park-detail">
-        <PageMasthead title={h1} label={page.name} intro={intro} onLead={onLead}
+        <PageMasthead title={h1} label={tx(`page.${path}.name`, page.name)} intro={intro} onLead={onLead}
           image={path==='/tien-ich'?'/assets/amenities/canhquan/1.optimized.webp':path==='/mat-bang'?'/assets/layout/sensa-a.optimized.webp':'/assets/overview.webp'}
-          action={{href:'#noi-dung-chi-tiet',label:path==='/faq'?'Xem câu trả lời':'Khám phá chi tiết'}} />
+          action={{href:'#noi-dung-chi-tiet',label:path==='/faq'?L('Xem câu trả lời'):L('Khám phá chi tiết')}} />
         <div id="noi-dung-chi-tiet" className="park-topic-body">
         {content.render({ onLead, onSubmit })}
         <TopicContent path={path} />
@@ -182,16 +182,16 @@ export default function SubPage({ path, onLead, onSubmit }) {
 
         {/* Liên kết nội bộ sang các trang con khác */}
         <nav
-          aria-label="Thông tin dự án khác"
+          aria-label={L("Thông tin dự án khác")}
           className="container-page flex flex-wrap gap-3 py-10"
         >
           {SUBPAGES.filter((p) => p.path !== path).map((p) => (
             <Link key={p.path} to={p.path} className="btn-base btn-outline">
-              {p.name} Imperia Sensa Park
+              {L("{x} Imperia Sensa Park", { x: tx(`page.${p.path}.name`, p.name) })}
             </Link>
           ))}
           <Link to="/tin-tuc" className="btn-base btn-outline">
-            Tin tức dự án
+            {L("Tin tức dự án")}
           </Link>
         </nav>
       </main>

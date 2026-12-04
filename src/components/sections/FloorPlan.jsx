@@ -1,13 +1,17 @@
 import TopicLink from "../ui/TopicLink";
 import Image from "../ui/Image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { img, t } from "../../cms/content";
+import { img, L, Lx, t } from "../../cms/content";
 import {
-  TOWERS,
-  UNIT_TYPE_LEGEND,
+  TOWERS as RAW_TOWERS,
+  UNIT_TYPE_LEGEND as RAW_LEGEND,
   VIEWBOX_WIDTH,
   VIEWBOX_HEIGHT,
 } from "../../data/sensaAFloorData";
+
+/* nhãn tháp / loại hình qua L() (domain tiếng Anh); mã căn, key, type giữ nguyên */
+const TOWERS = L.deep(RAW_TOWERS);
+const UNIT_TYPE_LEGEND = L.deep(RAW_LEGEND);
 
 import { LAYOUT_IMAGES, UNIT_LAYOUT_IMAGES, UNIT_FLOOR_LAYOUT_IMAGES } from "../../data/apartmentLayouts";
 
@@ -244,7 +248,7 @@ function TypeSelect({ types, value, onChange }) {
             />
           ) : null}
           <span className="truncate">
-            {current?.label || "Tất cả loại hình"}
+            {current?.label || L("Tất cả loại hình")}
           </span>
         </span>
         <svg
@@ -283,7 +287,7 @@ function TypeSelect({ types, value, onChange }) {
                   : "text-imperia-black hover:bg-imperia-cream",
               ].join(" ")}
             >
-              Tất cả loại hình
+              {L("Tất cả loại hình")}
             </button>
           </li>
           {types.map((l) => (
@@ -309,7 +313,7 @@ function TypeSelect({ types, value, onChange }) {
                   {l.label}
                 </span>
                 <span className="whitespace-nowrap font-normal normal-case tracking-normal text-current/70">
-                  {l.count} căn
+                  {Lx("{n} căn", { n: l.count })}
                 </span>
               </button>
             </li>
@@ -539,7 +543,7 @@ export default function FloorPlan({
     revealPanel();
   };
 
-  const floorLabel = (floor) => `Tầng ${floor}`;
+  const floorLabel = (floor) => L("Tầng {n}", { n: floor });
 
   /* Nội dung panel bên cạnh / bên dưới mặt bằng.
      3 trạng thái: chi tiết 1 căn · tổng quan 1 loại hình · (mặc định) bảng tóm tắt các loại hình.
@@ -547,8 +551,8 @@ export default function FloorPlan({
   const cardClass =
     "rounded-2xl border border-imperia-primary/15 bg-white p-4 shadow-card md:p-5";
   const ctaLabel = activeUnit
-    ? `Nhận báo giá căn ${activeUnit.unit_code}`
-    : "Nhận bảng giá & chính sách";
+    ? L("Nhận báo giá căn {c}", { c: activeUnit.unit_code })
+    : L("Nhận bảng giá & chính sách");
   const cta = onLead ? (
     <button
       type="button"
@@ -585,7 +589,7 @@ export default function FloorPlan({
               <button
                 type="button"
                 onClick={closePanel}
-                aria-label="Bỏ chọn căn"
+                aria-label={L("Bỏ chọn căn")}
                 className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-xl text-[#64675c] transition-colors hover:bg-imperia-cream"
               >
                 ×
@@ -600,20 +604,19 @@ export default function FloorPlan({
             )}
           </div>
           <dl className="space-y-1.5 text-sm">
-            <Row label="Số phòng ngủ" value={activeUnit.bedrooms ?? "—"} />
+            <Row label={L("Số phòng ngủ")} value={activeUnit.bedrooms ?? "—"} />
             <Row
-              label="Diện tích tim tường (GFA)"
+              label={L("Diện tích tim tường (GFA)")}
               value={`${activeUnit.gfa_sqm} m²`}
             />
             <Row
-              label="Diện tích thông thủy (NFA)"
+              label={L("Diện tích thông thủy (NFA)")}
               value={`${activeUnit.nfa_sqm} m²`}
             />
           </dl>
           {activeItem?.floor ? (
             <p className="mt-2 text-xs leading-relaxed text-[#64675c]">
-              Căn Duplex gồm Tầng 1 và Tầng 2 — diện tích trên là tổng của cả
-              căn.
+              {L("Căn Duplex gồm Tầng 1 và Tầng 2 — diện tích trên là tổng của cả căn.")}
             </p>
           ) : null}
           {activeLayoutImage ? (
@@ -621,7 +624,7 @@ export default function FloorPlan({
               <Image
                 key={activeLayoutImage}
                 src={activeLayoutImage}
-                alt={`Phối cảnh layout căn ${activeUnit.unit_code} (${typeLabel})${activeItem?.floor ? ` — ${floorLabel(activeItem.floor)}` : ""}`}
+                alt={`${L("Phối cảnh layout căn {c}", { c: activeUnit.unit_code })} (${typeLabel})${activeItem?.floor ? ` — ${floorLabel(activeItem.floor)}` : ""}`}
                 className="mx-auto block aspect-[4/3] max-h-[420px] w-full object-contain"
                 loading="lazy"
               />
@@ -644,7 +647,7 @@ export default function FloorPlan({
               <button
                 type="button"
                 onClick={closePanel}
-                aria-label="Bỏ chọn loại hình"
+                aria-label={L("Bỏ chọn loại hình")}
                 className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-xl text-[#64675c] transition-colors hover:bg-imperia-cream"
               >
                 ×
@@ -652,7 +655,7 @@ export default function FloorPlan({
             ) : null}
           </div>
           <p className="mt-1 text-sm text-[#64675c]">
-            {row?.count || 0} căn mỗi tầng · {towerData.label}
+            {Lx("{n} căn mỗi tầng", { n: row?.count || 0 })} · {towerData.label}
             {row?.min != null
               ? ` · ${row.min === row.max ? row.min : `${row.min}–${row.max}`} m² GFA`
               : ""}
@@ -662,7 +665,7 @@ export default function FloorPlan({
               <Image
                 key={activeLayoutImage}
                 src={activeLayoutImage}
-                alt={`Phối cảnh layout ${legendByKey[hoverType]?.label || hoverType}`}
+                alt={L("Phối cảnh layout {x}", { x: legendByKey[hoverType]?.label || hoverType })}
                 className="mx-auto block aspect-[4/3] max-h-[420px] w-full object-contain"
                 loading="lazy"
               />
@@ -676,14 +679,14 @@ export default function FloorPlan({
     return (
       <div key="summary" className={cardClass}>
         <p className="text-xs font-bold uppercase tracking-[.12em] text-[#64675c]">
-          {towerData.label} · {meta.totalLayouts} căn / tầng
+          {towerData.label} · {Lx("{n} căn / tầng", { n: meta.totalLayouts })}
         </p>
         <table className="mt-3 w-full text-sm">
           <thead className="sr-only">
             <tr>
-              <th>Loại hình</th>
-              <th>Số căn mỗi tầng</th>
-              <th>Diện tích GFA</th>
+              <th>{L("Loại hình")}</th>
+              <th>{L("Số căn mỗi tầng")}</th>
+              <th>{L("Diện tích GFA")}</th>
             </tr>
           </thead>
           <tbody>
@@ -706,7 +709,7 @@ export default function FloorPlan({
                   </button>
                 </td>
                 <td className="py-2.5 text-right tabular-nums text-[#64675c]">
-                  {row.count} căn
+                  {Lx("{n} căn", { n: row.count })}
                 </td>
                 <td className="whitespace-nowrap py-2.5 pl-3 text-right tabular-nums font-semibold text-imperia-black">
                   {row.min == null
@@ -721,10 +724,10 @@ export default function FloorPlan({
         </table>
         <p className="mt-3 text-xs leading-relaxed text-[#64675c]">
           <span className="lg:hidden">
-            Chạm vào một căn trên mặt bằng để xem chi tiết.
+            {L("Chạm vào một căn trên mặt bằng để xem chi tiết.")}
           </span>
           <span className="hidden lg:inline">
-            Di chuột hoặc bấm vào một căn trên mặt bằng để xem chi tiết.
+            {L("Di chuột hoặc bấm vào một căn trên mặt bằng để xem chi tiết.")}
           </span>
         </p>
         {cta}
@@ -796,14 +799,14 @@ export default function FloorPlan({
                 <span className="block truncate text-sm font-semibold text-imperia-primary">
                   {activeUnit
                     ? `${activeUnit.unit_code} · ${legendByKey[activeUnit.type]?.label || activeUnit.type}`
-                    : `${towerData.label} · ${meta.totalLayouts} căn / tầng`}
+                    : `${towerData.label} · ${L("{n} căn / tầng", { n: meta.totalLayouts })}`}
                 </span>
                 <span className="block truncate text-xs text-[#5c5f53]">
-                  Chạm vào căn trên mặt bằng để xem chi tiết
+                  {L("Chạm vào căn trên mặt bằng để xem chi tiết")}
                 </span>
               </span>
               <span className="shrink-0 text-xs font-bold uppercase tracking-[.08em] text-imperia-primary">
-                Bảng tổng hợp ↑
+                {L("Bảng tổng hợp ↑")}
               </span>
             </button>
           </div>
@@ -825,7 +828,7 @@ export default function FloorPlan({
             }}
             role={floorPlanLightbox ? "dialog" : undefined}
             aria-modal={floorPlanLightbox ? "true" : undefined}
-            aria-label={floorPlanLightbox ? `Mặt bằng phóng to — ${towerData.label}` : undefined}
+            aria-label={floorPlanLightbox ? L("Mặt bằng phóng to — {x}", { x: towerData.label }) : undefined}
             className={`${
               floorPlanLightbox
                 ? "fixed inset-0 z-[10000] flex h-dvh w-screen justify-center overflow-auto bg-imperia-black/90 p-3 backdrop-blur-sm lg:p-6"
@@ -884,7 +887,7 @@ export default function FloorPlan({
 
             {zones.length === 0 ? (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-imperia-black/10 text-center text-sm font-semibold text-imperia-black/70">
-                Dữ liệu mặt bằng {towerData.label} đang được cập nhật.
+                {Lx("Dữ liệu mặt bằng {x} đang được cập nhật.", { x: towerData.label })}
               </div>
             ) : (
               <svg
@@ -938,7 +941,7 @@ export default function FloorPlan({
                   const isBreathing =
                     !isSelectionActive &&
                     unit.unit_code.toLowerCase() === breathOrder[breathIndex];
-                  const floorSuffix = it.floor ? ` — Tầng ${it.floor}` : "";
+                  const floorSuffix = it.floor ? ` — ${L("Tầng {n}", { n: it.floor })}` : "";
 
                   return (
                     <polygon
@@ -1033,7 +1036,7 @@ export default function FloorPlan({
                   e.stopPropagation();
                   setFloorPlanLightbox(true);
                 }}
-                aria-label={`Phóng to mặt bằng ${towerData.label}`}
+                aria-label={L("Phóng to mặt bằng {x}", { x: towerData.label })}
                 className="absolute right-3 top-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-imperia-black/70 px-3.5 text-xs font-bold uppercase tracking-[.06em] text-white backdrop-blur-sm transition-colors hover:bg-imperia-black/85"
               >
                 <svg
@@ -1051,7 +1054,7 @@ export default function FloorPlan({
                     strokeLinejoin="round"
                   />
                 </svg>
-                Phóng to
+                {L("Phóng to")}
               </button>
             ) : null}
             </div>
@@ -1060,7 +1063,7 @@ export default function FloorPlan({
                 <button
                   type="button"
                   onClick={() => setFloorPlanLightbox(false)}
-                  aria-label="Đóng ảnh mặt bằng"
+                  aria-label={L("Đóng ảnh mặt bằng")}
                   className="fixed right-4 top-4 z-[10010] grid h-12 w-12 place-items-center rounded-full bg-white/15 text-2xl text-white backdrop-blur-sm hover:bg-white/25"
                 >
                   ×
@@ -1070,7 +1073,7 @@ export default function FloorPlan({
                     type="button"
                     onClick={() => setLightboxScale((scale) => Math.max(1, +(scale - 0.25).toFixed(2)))}
                     disabled={lightboxScale <= 1}
-                    aria-label="Thu nhỏ mặt bằng"
+                    aria-label={L("Thu nhỏ mặt bằng")}
                     className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xl disabled:opacity-40"
                   >
                     −
@@ -1080,12 +1083,12 @@ export default function FloorPlan({
                     type="button"
                     onClick={() => setLightboxScale((scale) => Math.min(2.5, +(scale + 0.25).toFixed(2)))}
                     disabled={lightboxScale >= 2.5}
-                    aria-label="Phóng to mặt bằng"
+                    aria-label={L("Phóng to mặt bằng")}
                     className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xl disabled:opacity-40"
                   >
                     +
                   </button>
-                  <span className="hidden border-l border-white/20 pl-3 text-xs sm:inline">Chạm căn để xem chi tiết</span>
+                  <span className="hidden border-l border-white/20 pl-3 text-xs sm:inline">{L("Chạm căn để xem chi tiết")}</span>
                 </div>
               </>
             )}
@@ -1096,7 +1099,7 @@ export default function FloorPlan({
       {/* Bottom-sheet (< 1024px): <dialog> gốc — Esc / chạm nền / nút Đóng để đóng; đóng thì bỏ chọn căn */}
       <dialog
         ref={sheetRef}
-        aria-label={`Chi tiết mặt bằng — ${towerData.label}`}
+        aria-label={L("Chi tiết mặt bằng — {x}", { x: towerData.label })}
         onClose={closePanel}
         onClick={(e) => {
           e.stopPropagation(); // không để click lan ra document (đang ghim chọn căn)
@@ -1110,7 +1113,7 @@ export default function FloorPlan({
             onClick={() => sheetRef.current?.close()}
             className="btn-base btn-outline min-h-11 px-4"
           >
-            Đóng
+            {L("Đóng")}
           </button>
         </div>
         <div className="px-4 pb-5 pt-2">{renderPanel()}</div>
@@ -1124,7 +1127,7 @@ export default function FloorPlan({
         >
           <button
             type="button"
-            aria-label="Đóng ảnh mặt bằng"
+            aria-label={L("Đóng ảnh mặt bằng")}
             onClick={() => setFloorPlanLightbox(false)}
             className="absolute right-5 top-5 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-imperia-white/10 text-2xl text-imperia-cream transition-colors hover:bg-imperia-white/20"
           >
@@ -1138,7 +1141,7 @@ export default function FloorPlan({
           />
         </div>
       ) : null}
-      <div className="container-page section-actions mt-4"><TopicLink to="/mat-bang">Chi tiết mặt bằng căn hộ</TopicLink><a href="#chinh-sach-ban-hang" className="btn-base btn-outline">Chính sách bán hàng</a></div>
+      <div className="container-page section-actions mt-4"><TopicLink to="/mat-bang">{L("Chi tiết mặt bằng căn hộ")}</TopicLink><a href="#chinh-sach-ban-hang" className="btn-base btn-outline">{L("Chính sách bán hàng")}</a></div>
     </section>
   );
 }

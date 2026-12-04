@@ -1,5 +1,9 @@
 // Danh sách bài viết dùng chung cho trang chủ, trang tin và trang chi tiết.
-import NEWS_DATA from "../data/newsData.js";
+import RAW_NEWS from "../data/newsData.js";
+import { L } from "../cms/content";
+
+/* domain tiếng Anh: tiêu đề / tóm tắt / nhãn có bản dịch thì dùng bản dịch (thân bài giữ nguyên) */
+const NEWS_DATA = L.deep(RAW_NEWS);
 
 /** Dữ liệu bài viết tĩnh, không tạo độ trễ giả cho nội dung đã có sẵn. */
 export function fetchNewsList() {

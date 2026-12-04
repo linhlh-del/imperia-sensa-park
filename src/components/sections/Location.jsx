@@ -1,6 +1,6 @@
 import TopicLink from "../ui/TopicLink";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { t, tx } from "../../cms/content";
+import { L, t, tx } from "../../cms/content";
 import { QHeading } from "./ParkTemplate";
 
 const LocationMap = lazy(() => import("./LocationMap"));
@@ -26,13 +26,13 @@ export default function Location({ data, variant = "map-right" }) {
           <span className="sr-only">{t("location.seo")}</span>
         </QHeading>
         <ul className="q-distances">{data.distances.map(([time, label]) => (
-          <li key={label}><strong>{String(time).replace(/['’]/g, "")}<small>phút</small></strong><span>{label}</span></li>
+          <li key={label}><strong>{String(time).replace(/['’]/g, "")}<small>{L("phút")}</small></strong><span>{label}</span></li>
         ))}</ul>
-        <p className="q-note">Thời gian di chuyển tham khảo, tùy giao thông. Sơ đồ không xác nhận trạng thái khai thác hạ tầng.</p>
-        <div className="q-actions"><a href="#lien-he" className="btn-base btn-light">Nhận tư vấn vị trí</a><TopicLink to="/vi-tri" light>Xem chi tiết</TopicLink></div>
+        <p className="q-note">{L("Thời gian di chuyển tham khảo, tùy giao thông. Sơ đồ không xác nhận trạng thái khai thác hạ tầng.")}</p>
+        <div className="q-actions"><a href="#lien-he" className="btn-base btn-light">{L("Nhận tư vấn vị trí")}</a><TopicLink to="/vi-tri" light>{L("Xem chi tiết")}</TopicLink></div>
       </div>
       <div ref={mapRef} className="location-map-shell q-location-map">
-        {mapReady ? <Suspense fallback={<p className="p-6" role="status">Đang tải bản đồ vị trí…</p>}><LocationMap title={t("location.imageAlt")} /></Suspense> : <div className="flex h-full items-center justify-center p-4"><button type="button" className="btn-base btn-outline-light" onClick={() => setMapReady(true)}>Mở bản đồ liên kết vùng</button></div>}
+        {mapReady ? <Suspense fallback={<p className="p-6" role="status">{L("Đang tải bản đồ vị trí…")}</p>}><LocationMap title={t("location.imageAlt")} /></Suspense> : <div className="flex h-full items-center justify-center p-4"><button type="button" className="btn-base btn-outline-light" onClick={() => setMapReady(true)}>{L("Mở bản đồ liên kết vùng")}</button></div>}
       </div>
     </div>
   </section>;

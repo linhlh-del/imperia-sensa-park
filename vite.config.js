@@ -23,6 +23,8 @@ const siteUrl = new URL(process.env.VITE_SITE_URL || loadEnv('production', proce
    Thứ tự gộp (content.js): CMS sites[domain] > content.json > CMS chung > mặc định trong code. */
 const siteHostName = hostOf(siteUrl).replace(/^www\./, '')
 const siteContentFile = fileURLToPath(new URL(`./sites/${siteHostName}/content.json`, import.meta.url))
+/* ngôn ngữ giao diện của domain (sites/<domain>/site.env: VITE_SITE_LANG=en); mặc định tiếng Việt */
+const siteLang = (process.env.VITE_SITE_LANG || loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_LANG || 'vi').trim()
 const readSiteContent = () => (existsSync(siteContentFile) ? JSON.parse(readFileSync(siteContentFile, 'utf8')) : {})
 const SITE_CONTENT_ID = 'virtual:site-content'
 function siteContentPlugin() {
@@ -44,6 +46,18 @@ function siteContentPlugin() {
         let out = html
         if (v.title) out = out.replaceAll(HOME_SEO.title, v.title)
         if (v.description) out = out.replaceAll(HOME_SEO.description, v.description)
+        /* domain tiếng Anh (VITE_SITE_LANG=en trong site.env): <html lang>, og:locale, hreflang, inLanguage của JSON-LD
+           và các chuỗi tiếng Việt còn lại trong index.html (geo.placename, JSON-LD…) theo nhóm "translations" của content.json.
+           Domain tiếng Việt: không đổi gì. */
+        if (siteLang === 'en') {
+          out = out.replace(/<html lang="vi">/, '<html lang="en">').replaceAll('vi_VN', 'en_US').replaceAll('"vi-VN"', '"en"')
+          const dict = readSiteContent().translations || {}
+          for (const vi of Object.keys(dict).sort((a, b) => b.length - a.length)) {
+            /* chỉ thay nguyên cả giá trị trong dấu nháy (content="…", "name": "…") — tránh khoá ngắn như "tr" ăn vào "true" */
+            const en = dict[vi]
+            if (typeof en === 'string' && !en.includes('"') && out.includes(`"${vi}"`)) out = out.replaceAll(`"${vi}"`, `"${en}"`)
+          }
+        }
         return out
       },
     },

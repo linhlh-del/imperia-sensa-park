@@ -20,7 +20,7 @@ const { loadEnv } = await import("vite");
 const buildOrigin = loadEnv("production", root, "VITE_").VITE_SITE_URL;
 if (!process.env.VITE_SITE_URL && buildOrigin) process.env.VITE_SITE_URL = buildOrigin;
 
-const { SITE_URL, SUBPAGES } = await import(pathToFileURL(path.join(root, "src/lib/seo.js")).href);
+const { SITE_URL, SUBPAGES, NEWS_NOINDEX } = await import(pathToFileURL(path.join(root, "src/lib/seo.js")).href);
 const { default: NEWS } = await import(pathToFileURL(path.join(root, "src/data/newsData.js")).href);
 const { buildCmsSchema } = await import(pathToFileURL(path.join(root, "src/cms/schema.js")).href);
 const { cmsDomains } = await import(pathToFileURL(path.join(root, "scripts/cms-head.mjs")).href);
@@ -58,16 +58,19 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${[
   urlEntry(`${SITE_URL}/`, today, "weekly", "1.0", [`${SITE_URL}/assets/thumbnail.jpg`]),
   ...SUBPAGES.map((p) => urlEntry(`${SITE_URL}${p.path}`, today, "weekly", "0.9")),
-  urlEntry(`${SITE_URL}/tin-tuc`, newestDate || CONTENT_UPDATED, "daily", "0.8"),
-  ...NEWS.map((a) =>
-    urlEntry(`${SITE_URL}/tin-tuc/${a.id}`, a.published_at, "monthly", "0.7", a.image_url ? [a.image_url] : []),
-  ),
+  // domain vệ tinh: tin tức dùng chung → noindex, không đưa vào sitemap (VITE_NEWS_NOINDEX=1)
+  ...(NEWS_NOINDEX ? [] : [
+    urlEntry(`${SITE_URL}/tin-tuc`, newestDate || CONTENT_UPDATED, "daily", "0.8"),
+    ...NEWS.map((a) =>
+      urlEntry(`${SITE_URL}/tin-tuc/${a.id}`, a.published_at, "monthly", "0.7", a.image_url ? [a.image_url] : []),
+    ),
+  ]),
 ].join("\n")}
 </urlset>
 `;
 await fs.mkdir(dist, { recursive: true });
 await fs.writeFile(path.join(dist, "sitemap.xml"), sitemap);
-console.log(`[seo] sitemap.xml: ${NEWS.length + SUBPAGES.length + 2} URL`);
+console.log(`[seo] sitemap.xml: ${(NEWS_NOINDEX ? 0 : NEWS.length + 1) + SUBPAGES.length + 1} URL${NEWS_NOINDEX ? " (tin tức noindex)" : ""}`);
 
 /* ---------- 1b) schema cho CMS (sensa-park-cms đọc file này) ---------- */
 await fs.writeFile(path.join(dist, "cms-schema.json"), JSON.stringify(buildCmsSchema({ domains: cmsDomains(root) }), null, 2));

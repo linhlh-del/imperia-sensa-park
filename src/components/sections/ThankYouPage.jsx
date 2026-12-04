@@ -1,3 +1,5 @@
+import { L } from "../../cms/content";
+
 export default function ThankYouPage({ onBack }) {
   return (
     <main id="main-content" tabIndex={-1} className="grid min-h-screen place-items-center bg-imperia-cream px-6 py-16 text-center">
@@ -6,17 +8,16 @@ export default function ThankYouPage({ onBack }) {
           ✓
         </div>
         <p className="eyebrow">Imperia Sensa Park</p>
-        <h1 className="section-title mt-3 text-4xl">Cảm ơn bạn đã đăng ký</h1>
+        <h1 className="section-title mt-3 text-4xl">{L("Cảm ơn bạn đã đăng ký")}</h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#6c6e65]">
-          Thông tin của bạn đã được ghi nhận. Chuyên viên tư vấn sẽ liên hệ với
-          bạn trong thời gian sớm nhất.
+          {L("Thông tin của bạn đã được ghi nhận. Chuyên viên tư vấn sẽ liên hệ với bạn trong thời gian sớm nhất.")}
         </p>
         <button
           type="button"
           onClick={onBack}
           className="btn-base btn-primary mt-8"
         >
-          Quay lại trang dự án
+          {L("Quay lại trang dự án")}
         </button>
       </section>
     </main>

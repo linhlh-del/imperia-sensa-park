@@ -1,7 +1,8 @@
 import "./LocationMap.css";
+import { L } from "../../cms/content";
 
 /** Bản đồ vị trí dạng SVG từ bản thiết kế được cung cấp. */
-export default function LocationMapSvg({ title = "Bản đồ vị trí Imperia Sensa Park", ...props }) {
+export default function LocationMapSvg({ title = L("Bản đồ vị trí Imperia Sensa Park"), ...props }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="903.75" viewBox="112.25 74.25 1500 903.75" fill="none" className="sensa-location-map block h-full w-full" role="img" aria-label={title} {...props}>
       <defs>

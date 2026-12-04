@@ -3,7 +3,7 @@ import Button from "../ui/Button";
 import SectionHeading from "../ui/SectionHeading";
 import { clearPhoneError } from "../../lib/lead";
 import FormExtras from "../ui/FormExtras";
-import { img, site, t, tList } from "../../cms/content";
+import { img, L, Lx, site, t, tList } from "../../cms/content";
 
 const CheckIcon = () => (
   <svg
@@ -97,7 +97,7 @@ export default function LeadSection({ onSubmit }) {
             {/* Mobile: quyền lợi thu gọn (accordion) để form hiện ngay dưới tiêu đề. Desktop: danh sách đầy đủ. */}
             <details className="group mb-2 rounded-xl border border-imperia-primary/15 bg-white/70 lg:hidden">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-bold text-imperia-primary [&::-webkit-details-marker]:hidden">
-                Bạn sẽ nhận được ({highlights.length} tài liệu)
+                {Lx("Bạn sẽ nhận được ({n} tài liệu)", { n: highlights.length })}
                 <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <HighlightList items={highlights} className="px-4 pb-4" />
@@ -107,7 +107,7 @@ export default function LeadSection({ onSubmit }) {
               href={site.contact.hotlineHref}
               className="hidden font-display text-3xl normal-case text-imperia-primary hover:underline lg:inline-block"
             >
-              Hotline: {site.contact.hotline}
+              {L("Hotline:")} {site.contact.hotline}
             </a>
           </div>
           {/* Form nền đặc (không còn kính mờ trên ảnh bận) + nhãn hiển thị (không chỉ dùng placeholder) */}
@@ -119,7 +119,7 @@ export default function LeadSection({ onSubmit }) {
           >
             <div>
               <label htmlFor="lead-name" className={labelClass}>
-                Họ và tên <span className="text-red-700">*</span>
+                {L("Họ và tên")} <span className="text-red-700">*</span>
               </label>
               <input
                 id="lead-name"
@@ -127,12 +127,12 @@ export default function LeadSection({ onSubmit }) {
                 required
                 autoComplete="name"
                 className={fieldClass}
-                placeholder="vd. Nguyễn Văn An"
+                placeholder={L("vd. Nguyễn Văn An")}
               />
             </div>
             <div>
               <label htmlFor="lead-phone" className={labelClass}>
-                Số điện thoại <span className="text-red-700">*</span>
+                {L("Số điện thoại")} <span className="text-red-700">*</span>
               </label>
               <input
                 id="lead-phone"
@@ -144,10 +144,10 @@ export default function LeadSection({ onSubmit }) {
                 onInput={clearPhoneError}
                 aria-describedby="lead-phone-hint"
                 className={fieldClass}
-                placeholder="vd. 0912 345 678"
+                placeholder={L("vd. 0912 345 678")}
               />
               <p id="lead-phone-hint" className="mt-1 text-xs text-[#5c5f53]">
-                Số di động Việt Nam 10 số — chuyên viên gọi lại trong giờ hành chính.
+                {L("Số di động Việt Nam 10 số — chuyên viên gọi lại trong giờ hành chính.")}
               </p>
             </div>
 

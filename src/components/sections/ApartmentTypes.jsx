@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { UNITS_A, UNITS_B } from "../../data/sensaAFloorData";
 import { LAYOUT_IMAGES, PENDING_LAYOUT_UNITS, UNIT_FLOOR_LAYOUT_IMAGES, UNIT_LAYOUT_IMAGES } from "../../data/apartmentLayouts";
-import { cmsGallery as gallery, tx } from "../../cms/content";
+import { cmsGalleryVi as gallery, L, Lx, LANG, tx } from "../../cms/content";
 
 /* ============================================================
    Loại căn hộ + thông tin từng căn tầng điển hình (Sensa A, Sensa B).
@@ -11,11 +11,12 @@ import { cmsGallery as gallery, tx } from "../../cms/content";
    ============================================================ */
 
 const ALL_UNITS = [...UNITS_A.map((u) => ({ ...u, tower: "A" })), ...UNITS_B.map((u) => ({ ...u, tower: "B" }))];
-const fmt = (n) => n.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmt = (n) => n.toLocaleString(LANG === "en" ? "en-US" : "vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const range = (xs) => { const a = Math.min(...xs), b = Math.max(...xs); return a === b ? `${fmt(a)} m²` : `${fmt(a)} – ${fmt(b)} m²`; };
 const photos = (prefixes) => gallery["can-ho"].items.filter((x) => prefixes.some((p) => x.label.startsWith(p)));
 
-const TYPE_INFO = [
+/* gallery gốc (nhãn tiếng Việt) để lọc ảnh theo tiền tố; cả mảng qua L.deep (domain tiếng Anh) — key giữ nguyên */
+const TYPE_INFO = L.deep([
   {
     key: "STUDIO", name: "Studio", rooms: "1 không gian mở · 1 WC",
     summary: "Căn hộ nhỏ gọn, khu ngủ – tiếp khách – bếp liền một khối, tối ưu cho người độc thân hoặc nhu cầu cho thuê.",
@@ -51,7 +52,7 @@ const TYPE_INFO = [
     fit: "Gia đình lớn, khách hàng cần không gian riêng biệt",
     photos: photos(["Duplex —"]),
   },
-].map((t) => {
+]).map((t) => {
   const units = ALL_UNITS.filter((u) => u.type === t.key);
   return {
     ...t,
@@ -66,7 +67,7 @@ const TYPE_INFO = [
 const typeName = (key) => TYPE_INFO.find((t) => t.key === key)?.name || key;
 const unitImages = (u) => {
   const floors = UNIT_FLOOR_LAYOUT_IMAGES[u.unit_code];
-  if (floors) return Object.entries(floors).map(([lv, src]) => ({ src, label: `${u.unit_code} · tầng ${lv} của căn` }));
+  if (floors) return Object.entries(floors).map(([lv, src]) => ({ src, label: L("{c} · tầng {n} của căn", { c: u.unit_code, n: lv }) }));
   return [{ src: UNIT_LAYOUT_IMAGES[u.unit_code] || LAYOUT_IMAGES[u.type], label: u.unit_code }];
 };
 
@@ -80,7 +81,7 @@ function LayoutDialog({ data, onClose, onLead }) {
     if (!data && d.open) d.close();
   }, [data]);
   return (
-    <dialog ref={ref} className="apt-dialog" aria-label={data ? `Layout ${data.title}` : "Layout căn hộ"} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+    <dialog ref={ref} className="apt-dialog" aria-label={data ? `Layout ${data.title}` : L("Layout căn hộ")} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       {data && (
         <div className="apt-dialog-body">
           <div className="apt-dialog-media">
@@ -96,28 +97,28 @@ function LayoutDialog({ data, onClose, onLead }) {
             <h3>{data.title}</h3>
             <dl className="apt-specs">{data.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             {data.note && <p className="apt-note">{data.note}</p>}
-            <button type="button" className="btn-base btn-primary" onClick={() => { onClose(); onLead?.(); }}>Nhận báo giá {data.title.replace(/^Căn/, "căn")}</button>
+            <button type="button" className="btn-base btn-primary" onClick={() => { onClose(); onLead?.(); }}>{Lx("Nhận báo giá {x}", { x: data.title.replace(/^Căn/, "căn") })}</button>
           </div>
         </div>
       )}
-      <button type="button" className="apt-dialog-close" onClick={onClose} aria-label="Đóng">×</button>
+      <button type="button" className="apt-dialog-close" onClick={onClose} aria-label={L("Đóng")}>×</button>
     </dialog>
   );
 }
 
 const unitDialog = (u) => ({
-  eyebrow: `Tháp Sensa ${u.tower} · Tầng điển hình`,
-  title: `Căn ${u.unit_code}`,
+  eyebrow: L("Tháp Sensa {t} · Tầng điển hình", { t: u.tower }),
+  title: L("Căn {c}", { c: u.unit_code }),
   images: unitImages(u),
   specs: [
-    ["Loại căn", typeName(u.type)],
-    ["Phòng ngủ", u.bedrooms == null ? "Duplex 2 tầng" : u.bedrooms === 0 ? "Studio" : `${u.bedrooms} PN`],
-    ["Diện tích tim tường (GFA)", `${fmt(u.gfa_sqm)} m²`],
-    ["Diện tích thông thủy (NFA)", `${fmt(u.nfa_sqm)} m²`],
+    [L("Loại căn"), typeName(u.type)],
+    [L("Phòng ngủ"), u.bedrooms == null ? L("Duplex 2 tầng") : u.bedrooms === 0 ? "Studio" : L("{n} PN", { n: u.bedrooms })],
+    [L("Diện tích tim tường (GFA)"), `${fmt(u.gfa_sqm)} m²`],
+    [L("Diện tích thông thủy (NFA)"), `${fmt(u.nfa_sqm)} m²`],
   ],
   note: PENDING_LAYOUT_UNITS.has(u.unit_code)
-    ? "Bản vẽ riêng của căn này đang cập nhật — hình trên là layout tham khảo của căn cùng loại, diện tích gần nhất."
-    : "Layout minh họa bố trí nội thất. Kích thước, hướng và tiêu chuẩn bàn giao theo bảng hàng và hợp đồng.",
+    ? L("Bản vẽ riêng của căn này đang cập nhật — hình trên là layout tham khảo của căn cùng loại, diện tích gần nhất.")
+    : L("Layout minh họa bố trí nội thất. Kích thước, hướng và tiêu chuẩn bàn giao theo bảng hàng và hợp đồng."),
 });
 
 /** Thẻ loại căn: tab chọn loại → layout + thông số + ảnh nội thất. compact: dùng ở trang chủ (ít ảnh hơn). */
@@ -127,7 +128,7 @@ export default function ApartmentTypes({ onLead, compact = false, showUnits = !c
   const info = TYPE_INFO.find((t) => t.key === active);
   return (
     <div className={`apt ${compact ? "is-compact" : ""}`}>
-      <div className="apt-tabs" role="tablist" aria-label="Chọn loại căn hộ">
+      <div className="apt-tabs" role="tablist" aria-label={L("Chọn loại căn hộ")}>
         {TYPE_INFO.map((t) => (
           <button key={t.key} id={`apt-tab-${t.key}`} type="button" role="tab" aria-selected={t.key === active} aria-controls="apt-panel" onClick={() => setActive(t.key)}>
             <span className="apt-tab-name">{t.name}</span>
@@ -137,36 +138,36 @@ export default function ApartmentTypes({ onLead, compact = false, showUnits = !c
       </div>
 
       <div id="apt-panel" className="apt-panel" role="tabpanel" aria-labelledby={`apt-tab-${active}`}>
-        <button type="button" className="apt-layout" onClick={() => setDialog({ eyebrow: "Layout tiêu biểu", title: `Căn ${info.name}`, images: [{ src: info.image, label: info.name }], specs: [["Diện tích tim tường", info.gfa], ["Diện tích thông thủy", info.nfa], ["Công năng", info.rooms]], note: "Layout tiêu biểu của loại căn; mỗi mã căn có biến thể riêng — xem bảng từng căn." })} aria-label={`Xem layout lớn căn ${info.name}`}>
-          <img key={info.image} src={info.image} alt={`Layout căn hộ ${info.name} Imperia Sensa Park`} width="1200" height="900" loading="lazy" decoding="async" />
-          <span className="apt-zoom">Phóng to layout ↗</span>
+        <button type="button" className="apt-layout" onClick={() => setDialog({ eyebrow: L("Layout tiêu biểu"), title: L("Căn {c}", { c: info.name }), images: [{ src: info.image, label: info.name }], specs: [[L("Diện tích tim tường"), info.gfa], [L("Diện tích thông thủy"), info.nfa], [L("Công năng"), info.rooms]], note: L("Layout tiêu biểu của loại căn; mỗi mã căn có biến thể riêng — xem bảng từng căn.") })} aria-label={L("Xem layout lớn căn {c}", { c: info.name })}>
+          <img key={info.image} src={info.image} alt={L("Layout căn hộ {c} Imperia Sensa Park", { c: info.name })} width="1200" height="900" loading="lazy" decoding="async" />
+          <span className="apt-zoom">{L("Phóng to layout ↗")}</span>
         </button>
         <div className="apt-info">
           <p className="park-eyebrow">{tx("apartments.eyebrow", "Căn hộ The Sensa")}</p>
-          <h3>Căn hộ {info.name}</h3>
+          <h3>{Lx("Căn hộ {c}", { c: info.name })}</h3>
           <p className="apt-summary">{info.summary}</p>
           <dl className="apt-specs">
-            <div><dt>Diện tích tim tường</dt><dd>{info.gfa}</dd></div>
-            <div><dt>Diện tích thông thủy</dt><dd>{info.nfa}</dd></div>
-            <div><dt>Công năng</dt><dd>{info.rooms}</dd></div>
-            <div><dt>Số căn / tầng điển hình</dt><dd>Sensa A: {info.perFloor.A || "—"} · Sensa B: {info.perFloor.B || "—"}</dd></div>
-            <div><dt>Phù hợp</dt><dd>{info.fit}</dd></div>
+            <div><dt>{L("Diện tích tim tường")}</dt><dd>{info.gfa}</dd></div>
+            <div><dt>{L("Diện tích thông thủy")}</dt><dd>{info.nfa}</dd></div>
+            <div><dt>{L("Công năng")}</dt><dd>{info.rooms}</dd></div>
+            <div><dt>{L("Số căn / tầng điển hình")}</dt><dd>Sensa A: {info.perFloor.A || "—"} · Sensa B: {info.perFloor.B || "—"}</dd></div>
+            <div><dt>{L("Phù hợp")}</dt><dd>{info.fit}</dd></div>
           </dl>
           <ul className="apt-highlights">{info.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
           <div className="q-actions">
-            <button type="button" className="btn-base btn-primary" onClick={() => onLead?.()}>Nhận bảng giá căn {info.name}</button>
-            {compact ? <Link to="/mat-bang#can-ho-chi-tiet" className="btn-base btn-outline">Xem từng căn {info.name} →</Link> : <a href="#can-ho-chi-tiet" className="btn-base btn-outline">Xem từng căn {info.name} ↓</a>}
+            <button type="button" className="btn-base btn-primary" onClick={() => onLead?.()}>{Lx("Nhận bảng giá căn {c}", { c: info.name })}</button>
+            {compact ? <Link to="/mat-bang#can-ho-chi-tiet" className="btn-base btn-outline">{Lx("Xem từng căn {c}", { c: info.name })} →</Link> : <a href="#can-ho-chi-tiet" className="btn-base btn-outline">{Lx("Xem từng căn {c}", { c: info.name })} ↓</a>}
           </div>
         </div>
         {info.photos.length > 0 && (
-          <ul className="apt-photos" aria-label={`Ảnh nội thất căn hộ mẫu ${info.name}`}>
+          <ul className="apt-photos" aria-label={L("Ảnh nội thất căn hộ mẫu {c}", { c: info.name })}>
             {info.photos.slice(0, compact ? 3 : 5).map((p) => (
               <li key={p.src}><img src={p.src} srcSet={p.srcSet} sizes="(min-width: 1024px) 20vw, 45vw" width={p.w} height={p.h} alt={p.label} loading="lazy" decoding="async" /><span>{p.label}</span></li>
             ))}
           </ul>
         )}
       </div>
-      <p className="apt-disclaimer">Thông số theo dữ liệu mặt bằng tầng điển hình và tài liệu giới thiệu dự án; ảnh nội thất là căn hộ mẫu minh họa. Diện tích, hướng và tiêu chuẩn bàn giao chính thức theo bảng hàng và hợp đồng mua bán.</p>
+      <p className="apt-disclaimer">{L("Thông số theo dữ liệu mặt bằng tầng điển hình và tài liệu giới thiệu dự án; ảnh nội thất là căn hộ mẫu minh họa. Diện tích, hướng và tiêu chuẩn bàn giao chính thức theo bảng hàng và hợp đồng mua bán.")}</p>
 
       {showUnits && <UnitTable focusType={active} onOpen={(u) => setDialog(unitDialog(u))} />}
       <LayoutDialog data={dialog} onClose={() => setDialog(null)} onLead={onLead} />
@@ -185,31 +186,31 @@ function UnitTable({ focusType, onOpen }) {
       <div className="apt-units-head">
         <div>
           <h3 id="apt-units-title">{tx("apartments.unitsTitle", "Thông tin từng căn hộ tầng điển hình")}</h3>
-          <p>{ALL_UNITS.length} mã căn của hai tháp Sensa A và Sensa B. Bấm vào một căn để xem layout và diện tích.</p>
+          <p>{Lx("{n} mã căn của hai tháp Sensa A và Sensa B. Bấm vào một căn để xem layout và diện tích.", { n: ALL_UNITS.length })}</p>
         </div>
         <div className="apt-filters">
-          <label>Tháp
+          <label>{L("Tháp")}
             <select value={tower} onChange={(e) => setTower(e.target.value)}>
-              <option value="ALL">Cả hai tháp</option><option value="A">Sensa A</option><option value="B">Sensa B</option>
+              <option value="ALL">{L("Cả hai tháp")}</option><option value="A">Sensa A</option><option value="B">Sensa B</option>
             </select>
           </label>
-          <label>Loại căn
+          <label>{L("Loại căn")}
             <select value={type} onChange={(e) => setType(e.target.value)}>
-              <option value="ALL">Tất cả loại</option>{TYPE_INFO.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}
+              <option value="ALL">{L("Tất cả loại")}</option>{TYPE_INFO.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}
             </select>
           </label>
         </div>
       </div>
-      <p className="apt-count" aria-live="polite">{rows.length} căn phù hợp</p>
+      <p className="apt-count" aria-live="polite">{Lx("{n} căn phù hợp", { n: rows.length })}</p>
       <ul className="apt-unit-list">
         {rows.map((u) => (
           <li key={u.tower + u.unit_code}>
-            <button type="button" onClick={() => onOpen(u)} aria-label={`Xem layout căn ${u.unit_code}, ${typeName(u.type)}, ${fmt(u.gfa_sqm)} m²`}>
+            <button type="button" onClick={() => onOpen(u)} aria-label={L("Xem layout căn {c}, {t}, {a} m²", { c: u.unit_code, t: typeName(u.type), a: fmt(u.gfa_sqm) })}>
               <img src={unitImages(u)[0].src} alt="" width="400" height="300" loading="lazy" decoding="async" />
               <span className="apt-unit-code">{u.unit_code}</span>
               <span className="apt-unit-type">{typeName(u.type)} · Sensa {u.tower}</span>
               <span className="apt-unit-area">GFA {fmt(u.gfa_sqm)} m² · NFA {fmt(u.nfa_sqm)} m²</span>
-              <span className="apt-unit-more">Xem layout →</span>
+              <span className="apt-unit-more">{L("Xem layout →")}</span>
             </button>
           </li>
         ))}

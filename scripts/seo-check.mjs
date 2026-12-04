@@ -4,7 +4,7 @@ import { resolve, join } from 'node:path';
 import { loadEnv } from 'vite';
 const buildOrigin = loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_URL;
 if (!process.env.VITE_SITE_URL && buildOrigin) process.env.VITE_SITE_URL = buildOrigin;
-const { SITE_URL } = await import('../src/lib/seo.js');
+const { SITE_URL, NEWS_NOINDEX } = await import('../src/lib/seo.js');
 const dist=resolve(process.env.DIST_DIR||'dist');
 const xml=readFileSync(join(dist,'sitemap.xml'),'utf8');
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
@@ -43,7 +43,7 @@ for(const url of urls) {
   if(missingSize)warn(route,`${missingSize} images without intrinsic dimensions`);
   rows.push({route,title,description,h1:clean(body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]),canonical,image:meta('og:image')});
 }
-for(const route of ['404.html','cam-on/index.html']) {
+for(const route of ['404.html','cam-on/index.html',...(NEWS_NOINDEX?['tin-tuc/index.html']:[])]) {
  const file=join(dist,route);
  if(!existsSync(file)||!readFileSync(file,'utf8').includes('noindex'))fail(route,'missing noindex document');
 }

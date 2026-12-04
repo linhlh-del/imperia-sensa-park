@@ -2,7 +2,7 @@ import Image from "./Image";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { sectionForPath } from "../../lib/sections";
-import { site, t } from "../../cms/content";
+import { L, site, t } from "../../cms/content";
 
 /* hotline / Zalo sửa trong CMS (Thông tin chung) */
 const PHONE_HREF = site.contact.hotlineHref;
@@ -62,12 +62,12 @@ function FbLabel({ children }) {
 
 /* ── Lối tắt tới các section quan trọng (nút "Khám phá" ở thanh đáy + cột icon trái trên máy tính) ── */
 const SECTIONS = [
-  { id: "tong-quan", label: "Tổng quan", icon: "M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6", rail: false },
-  { id: "vi-tri", label: "Vị trí", icon: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z" },
-  { id: "tien-ich", label: "Tiện ích", icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" },
-  { id: "mat-bang", label: "Mặt bằng", icon: "M4 4h16v16H4zM4 12h9M13 4v16M13 9h7" },
-  { id: "chinh-sach-ban-hang", label: "Chính sách bán hàng", icon: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" },
-  { id: "lien-he", label: "Liên hệ", icon: "M4 6h16v12H4zM4 7l8 6 8-6", rail: false },
+  { id: "tong-quan", label: L("Tổng quan"), icon: "M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6", rail: false },
+  { id: "vi-tri", label: L("Vị trí"), icon: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z" },
+  { id: "tien-ich", label: L("Tiện ích"), icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" },
+  { id: "mat-bang", label: L("Mặt bằng"), icon: "M4 4h16v16H4zM4 12h9M13 4v16M13 9h7" },
+  { id: "chinh-sach-ban-hang", label: L("Chính sách bán hàng"), icon: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" },
+  { id: "lien-he", label: L("Liên hệ"), icon: "M4 6h16v12H4zM4 7l8 6 8-6", rail: false },
 ];
 const GRID_ICON = "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z";
 const SECTION_IDS = SECTIONS.map((x) => x.id);
@@ -137,7 +137,7 @@ function MobileStickyBar({ onLead, active }) {
     <nav
       ref={barRef}
       data-cta-location="floating"
-      aria-label="Liên hệ nhanh"
+      aria-label={L("Liên hệ nhanh")}
       className="mobile-sticky-bar fixed inset-x-0 bottom-0 z-[9999] flex border-t border-white/15 bg-imperia-primary text-white shadow-[0_-6px_24px_rgba(0,0,0,.18)] lg:hidden"
     >
       <div
@@ -168,7 +168,7 @@ function MobileStickyBar({ onLead, active }) {
         onClick={() => setExplore((v) => !v)}
         aria-expanded={explore}
         aria-controls="explore-sheet"
-        aria-label={explore ? "Đóng danh mục" : "Khám phá dự án"}
+        aria-label={explore ? L("Đóng danh mục") : L("Khám phá dự án")}
         className={`${item} border-0 border-r border-white/15 text-white ${explore ? "bg-white/15" : "bg-transparent"}`}
       >
         <LineIcon d={GRID_ICON} className="h-[22px] w-[22px]" />
@@ -176,7 +176,7 @@ function MobileStickyBar({ onLead, active }) {
       <a
         href={PHONE_HREF}
         className={item}
-        aria-label={`Gọi hotline ${PHONE_DISPLAY}`}
+        aria-label={L("Gọi hotline {p}", { p: PHONE_DISPLAY })}
       >
         <PhoneIcon className="h-[22px] w-[22px]" aria-hidden="true" />
       </a>
@@ -293,7 +293,7 @@ export default function FloatingButtons({ onLead }) {
       {/* Máy tính (≥ 1280px): cột icon lối tắt mép trái, hiện sau hero, tô đậm section đang xem */}
       <nav
         data-cta-location="floating"
-        aria-label="Lối tắt tới các phần chính"
+        aria-label={L("Lối tắt tới các phần chính")}
         className={`fixed left-4 top-1/2 z-[800] hidden -translate-y-1/2 transition-all duration-500 xl:block ${
           pastHero ? "opacity-100" : "pointer-events-none -translate-x-4 opacity-0"
         }`}
@@ -330,7 +330,7 @@ export default function FloatingButtons({ onLead }) {
         type="button"
         onClick={toTop}
         data-cta-location="floating"
-        aria-label="Lên đầu trang"
+        aria-label={L("Lên đầu trang")}
         tabIndex={showTop && !hidden ? undefined : -1}
         aria-hidden={showTop && !hidden ? undefined : true}
         className={`fixed bottom-[calc(var(--bar)+0.75rem)] right-4 z-[900] grid h-11 w-11 place-items-center rounded-full border border-imperia-primary/20 bg-white/95 text-imperia-primary shadow-[0_6px_20px_rgba(32,35,27,.28)] backdrop-blur transition-[opacity,transform] duration-300 lg:hidden ${
@@ -352,7 +352,7 @@ export default function FloatingButtons({ onLead }) {
         <button
           type="button"
           onClick={toTop}
-          aria-label="Lên đầu trang"
+          aria-label={L("Lên đầu trang")}
           tabIndex={showTop && !hidden ? undefined : -1}
           aria-hidden={showTop ? undefined : true}
           className={`${fbBtn} !h-11 !w-11 border border-imperia-primary/20 bg-white/95 text-imperia-primary backdrop-blur transition-[opacity,transform] duration-300 ${
@@ -360,14 +360,14 @@ export default function FloatingButtons({ onLead }) {
           }`}
         >
           <ArrowUpIcon className="h-5 w-5" aria-hidden="true" />
-          <FbLabel>Lên đầu trang</FbLabel>
+          <FbLabel>{L("Lên đầu trang")}</FbLabel>
         </button>
 
         {/* ── Gọi hotline ── */}
         <a
           href={PHONE_HREF}
           tabIndex={hidden ? -1 : undefined}
-          aria-label={`Gọi hotline ${PHONE_DISPLAY}`}
+          aria-label={L("Gọi hotline {p}", { p: PHONE_DISPLAY })}
           className={`${fbBtn} bg-imperia-primary text-imperia-cream`}
         >
           <PhoneIcon className="h-6 w-6" aria-hidden="true" />
@@ -398,7 +398,7 @@ export default function FloatingButtons({ onLead }) {
           type="button"
           onClick={onLead}
           tabIndex={hidden ? -1 : undefined}
-          aria-label="Nhận bảng giá"
+          aria-label={t("sticky.price")}
           className={`${fbBtn} bg-imperia-accent text-imperia-black`}
         >
           <span
@@ -409,7 +409,7 @@ export default function FloatingButtons({ onLead }) {
               cắt nhãn hover nằm ngoài nút */}
           <span aria-hidden="true" className="cta-fx pointer-events-none absolute inset-0 rounded-full" />
           <PdfIcon className="relative h-6 w-6" aria-hidden="true" />
-          <FbLabel>Nhận bảng giá</FbLabel>
+          <FbLabel>{t("sticky.price")}</FbLabel>
         </button>
       </div>
     </>

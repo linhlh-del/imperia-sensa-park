@@ -5,6 +5,13 @@
 const configuredSiteUrl = import.meta.env?.VITE_SITE_URL || (typeof process !== "undefined" && process.env.VITE_SITE_URL) || "https://sensaparkmik.vn";
 export const SITE_URL = new URL(configuredSiteUrl).origin;
 export const SITE_NAME = "Imperia Sensa Park";
+
+// Domain vệ tinh dùng CHUNG tin tức với domain chính (cùng danh sách bài) → /tin-tuc và /tin-tuc/:id
+// noindex, follow + không vào sitemap để Google không coi là nội dung trùng.
+// Bật bằng VITE_NEWS_NOINDEX=1 trong sites/<domain>/site.env; bỏ dòng đó khi domain có tin tức riêng.
+export const NEWS_NOINDEX =
+  (import.meta.env?.VITE_NEWS_NOINDEX || (typeof process !== "undefined" && process.env.VITE_NEWS_NOINDEX) || "") === "1";
+export const isNewsPath = (p) => p === "/tin-tuc" || String(p).startsWith("/tin-tuc/");
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/thumbnail.jpg`;
 export const LOGO_URL = `${SITE_URL}/favicon-192.png?v=2`;
 
@@ -157,6 +164,7 @@ export function applySeo({
   jsonLd = null,
   isHome = false,
 }) {
+  if (NEWS_NOINDEX && isNewsPath(path)) noindex = true;
   const url = toAbsoluteUrl(path);
   const desc = normalizeDescription(description);
 

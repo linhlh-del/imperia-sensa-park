@@ -40,6 +40,8 @@ export function readSiteEnv(root, site) {
   }
   if (!env.VITE_SITE_URL) throw new Error(`${file}: thiếu VITE_SITE_URL`)
   env.VITE_SITE_URL = env.VITE_SITE_URL.replace(/\/+$/, '')
+  // noindex tin tức chỉ theo site.env của domain này — không kế thừa từ .env.production / domain khác
+  env.VITE_NEWS_NOINDEX = (env.VITE_NEWS_NOINDEX || '').trim()
   env.SITE_TEMPLATE = env.SITE_TEMPLATE || 'park'
   if (!TEMPLATES.includes(env.SITE_TEMPLATE)) {
     throw new Error(`${file}: SITE_TEMPLATE="${env.SITE_TEMPLATE}" chưa có (đang có: ${TEMPLATES.join(', ')})`)

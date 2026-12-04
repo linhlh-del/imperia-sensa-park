@@ -15,7 +15,10 @@ import {
   applySeo,
   toAbsoluteUrl,
 } from "../../lib/seo";
-import { cmsSeo } from "../../cms/content";
+import { cmsSeo, L, LANG } from "../../cms/content";
+
+/* domain tiếng Anh (VITE_SITE_LANG=en): inLanguage + chữ trong JSON-LD qua L(); domain tiếng Việt giữ nguyên */
+const IN_LANGUAGE = LANG === "en" ? "en" : "vi-VN";
 import { sectionForPath } from "../../lib/sections";
 
 const toIso = (date) => (date ? `${date}T08:00:00+07:00` : undefined);
@@ -80,7 +83,7 @@ export default function RouteSeo() {
         jsonLd: {
           "@context": "https://schema.org",
           "@graph": [
-            ...(faqsFor(path).length ? [{ "@type": "FAQPage", mainEntity: faqsFor(path).map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }] : []),
+            ...(faqsFor(path).length ? [{ "@type": "FAQPage", mainEntity: L.deep(faqsFor(path)).map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }] : []),
             {
               "@type": "WebPage",
               dateModified: CONTENT_UPDATED,
@@ -88,13 +91,13 @@ export default function RouteSeo() {
               url,
               name: pageTitle,
               description: pageDescription,
-              inLanguage: "vi-VN",
+              inLanguage: IN_LANGUAGE,
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": `${SITE_URL}/#project` },
             },
             breadcrumb([
-              ["Trang chủ", "/"],
-              [subpage.name, path],
+              [L("Trang chủ"), "/"],
+              [L(subpage.name), path],
             ]),
           ],
         },
@@ -107,9 +110,9 @@ export default function RouteSeo() {
         (a, b) => new Date(b.published_at) - new Date(a.published_at),
       );
       applySeo({
-        title: `Tin tức & sự kiện ${SITE_NAME} | MIK Group`,
+        title: L("Tin tức & sự kiện {s} | MIK Group", { s: SITE_NAME }),
         description:
-          "Theo dõi các thông báo mới nhất, tiến độ xây dựng và sự kiện nổi bật của dự án Imperia Sensa Park do MIK Group phát triển tại Khu Đông TP.HCM.",
+          L("Theo dõi các thông báo mới nhất, tiến độ xây dựng và sự kiện nổi bật của dự án Imperia Sensa Park do MIK Group phát triển tại Khu Đông TP.HCM."),
         ...seoOverride,
         path,
         jsonLd: {
@@ -119,8 +122,8 @@ export default function RouteSeo() {
               "@type": "CollectionPage",
               "@id": `${toAbsoluteUrl(path)}#page`,
               url: toAbsoluteUrl(path),
-              name: seoOverride.title || `Tin tức & sự kiện ${SITE_NAME}`,
-              inLanguage: "vi-VN",
+              name: seoOverride.title || L("Tin tức & sự kiện {s}", { s: SITE_NAME }),
+              inLanguage: IN_LANGUAGE,
               isPartOf: {
                 "@type": "WebSite",
                 name: SITE_NAME,
@@ -137,8 +140,8 @@ export default function RouteSeo() {
               },
             },
             breadcrumb([
-              ["Trang chủ", "/"],
-              ["Tin tức", "/tin-tuc"],
+              [L("Trang chủ"), "/"],
+              [L("Tin tức"), "/tin-tuc"],
             ]),
           ],
         },
@@ -147,7 +150,7 @@ export default function RouteSeo() {
     }
 
     if (path === "/cam-on") {
-      applySeo({ title: `Cảm ơn | ${SITE_NAME}`, description: "Cảm ơn bạn đã gửi nhu cầu tư vấn Imperia Sensa Park.", path, noindex: true });
+      applySeo({ title: `${L("Cảm ơn")} | ${SITE_NAME}`, description: L("Cảm ơn bạn đã gửi nhu cầu tư vấn Imperia Sensa Park."), path, noindex: true });
       return;
     }
     const match = path.match(/^\/tin-tuc\/([^/]+)$/);
@@ -155,8 +158,8 @@ export default function RouteSeo() {
       const article = NEWS_DATA.find((a) => a.id === match[1]);
       if (!article) {
         applySeo({
-          title: `Không tìm thấy bài viết | ${SITE_NAME}`,
-          description: "Đường dẫn không hợp lệ hoặc bài viết đã bị gỡ.",
+          title: `${L("Không tìm thấy bài viết")} | ${SITE_NAME}`,
+          description: L("Đường dẫn không hợp lệ hoặc bài viết đã bị gỡ."),
           path,
           noindex: true,
         });
@@ -187,15 +190,15 @@ export default function RouteSeo() {
               image: [...new Set(images)].slice(0, 5),
               datePublished: toIso(article.published_at),
               dateModified: toIso(article.published_at),
-              inLanguage: "vi-VN",
+              inLanguage: IN_LANGUAGE,
               articleSection: article.tag,
               keywords: (article.tags || []).join(", "),
               author: publisher,
               publisher,
             },
             breadcrumb([
-              ["Trang chủ", "/"],
-              ["Tin tức", "/tin-tuc"],
+              [L("Trang chủ"), "/"],
+              [L("Tin tức"), "/tin-tuc"],
               [article.title, path],
             ]),
           ],
@@ -203,7 +206,7 @@ export default function RouteSeo() {
       });
       return;
     }
-    applySeo({ title: `Không tìm thấy trang | ${SITE_NAME}`, description: "Trang bạn tìm không tồn tại. Xem thông tin Imperia Sensa Park hoặc trở về trang chủ.", path, noindex: true });
+    applySeo({ title: `${L("Không tìm thấy trang")} | ${SITE_NAME}`, description: L("Trang bạn tìm không tồn tại. Xem thông tin Imperia Sensa Park hoặc trở về trang chủ."), path, noindex: true });
   }, [pathname]);
 
   return null;

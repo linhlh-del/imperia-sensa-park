@@ -4,9 +4,11 @@ import Image from "../ui/Image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import useModalFocus from "../../lib/useModalFocus";
-import { FILTERS } from "../../data/dataAmenities";
+import { FILTERS as RAW_FILTERS } from "../../data/dataAmenities";
 import { cmsAmenityItems as GALLERY_ITEMS } from "../../cms/content";
-import { t } from "../../cms/content";
+import { L, t } from "../../cms/content";
+
+const FILTERS = L.deep(RAW_FILTERS);
 
 function ChevronIcon({ direction = "left", className = "" }) {
   return (
@@ -199,21 +201,21 @@ export default function FeaturedAmenities() {
         </div>
       </div>
 
-      <div className="container-page section-actions"><TopicLink to="/tien-ich">Khám phá hệ tiện ích</TopicLink><a className="btn-base btn-outline-light mt-4" href="#mat-bang">Chọn mặt bằng căn hộ</a></div>
+      <div className="container-page section-actions"><TopicLink to="/tien-ich">{L("Khám phá hệ tiện ích")}</TopicLink><a className="btn-base btn-outline-light mt-4" href="#mat-bang">{L("Chọn mặt bằng căn hộ")}</a></div>
       {/* LIGHTBOX */}
       {activeLightboxItem ? createPortal(
         <div
           ref={lightboxRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Thư viện hình ảnh tiện ích"
+          aria-label={L("Thư viện hình ảnh tiện ích")}
           className="fixed inset-0 z-[1300] flex items-center justify-center bg-imperia-black/90 p-4 backdrop-blur-sm animate-[fadeInUp_0.25s_ease]"
           onClick={closeLightbox}
         >
           <button
             type="button"
             onClick={closeLightbox}
-            aria-label="Đóng"
+            aria-label={L("Đóng")}
             className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-imperia-white/10 text-imperia-cream transition-colors duration-200 hover:bg-imperia-white/20"
           >
             <CloseIcon />
@@ -225,7 +227,7 @@ export default function FeaturedAmenities() {
               e.stopPropagation();
               showPrev();
             }}
-            aria-label="Ảnh trước"
+            aria-label={L("Ảnh trước")}
             className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-imperia-white/10 text-imperia-cream transition-colors duration-200 hover:bg-imperia-white/20 sm:left-6"
           >
             <ChevronIcon direction="left" />
@@ -254,7 +256,7 @@ export default function FeaturedAmenities() {
               e.stopPropagation();
               showNext();
             }}
-            aria-label="Ảnh tiếp theo"
+            aria-label={L("Ảnh tiếp theo")}
             className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-imperia-white/10 text-imperia-cream transition-colors duration-200 hover:bg-imperia-white/20 sm:right-6"
           >
             <ChevronIcon direction="right" />

@@ -2,7 +2,7 @@ import TopicLink from "../ui/TopicLink";
 import Image from "../ui/Image";
 import Button from "../ui/Button";
 import SectionHeading from "../ui/SectionHeading";
-import { img, t } from "../../cms/content";
+import { img, L, t } from "../../cms/content";
 
 /* variant (CMS): "image-right" (mặc định) | "image-left" */
 export default function Overview({ data, variant = "image-right" }) {
@@ -29,7 +29,7 @@ export default function Overview({ data, variant = "image-right" }) {
                 </li>
               ))}
             </ul>
-            <div className="section-actions"><TopicLink to="/tong-quan">Chi tiết tổng quan</TopicLink><Button href="#tien-ich" variant="outline">Hệ tiện ích</Button></div>
+            <div className="section-actions"><TopicLink to="/tong-quan">{L("Chi tiết tổng quan")}</TopicLink><Button href="#tien-ich" variant="outline">{L("Hệ tiện ích")}</Button></div>
           </div>
           <Image
             src={img("overview.image", "/assets/overview.optimized.webp")}

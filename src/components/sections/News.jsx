@@ -14,7 +14,7 @@ import Image from "../ui/Image";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import SectionHeading from "../ui/SectionHeading";
-import { t } from "../../cms/content";
+import { L, t } from "../../cms/content";
 import { fetchNewsList, getHref, formatDate } from "../../services/newsService";
 
 function ChevronIcon({ direction = "right" }) {
@@ -56,7 +56,7 @@ export default function News({
       .then((data) => !cancelled && setFetchedItems(data))
       .catch((err) => {
         console.error("Lỗi tải tin tức:", err);
-        if (!cancelled) setFetchError("Không tải được tin tức.");
+        if (!cancelled) setFetchError(L("Không tải được tin tức."));
       });
     return () => {
       cancelled = true;
@@ -124,13 +124,13 @@ export default function News({
               <div
                 className="flex gap-2"
                 role="group"
-                aria-label="Điều hướng tin tức"
+                aria-label={L("Điều hướng tin tức")}
               >
                 <button
                   type="button"
                   onClick={() => scrollByCard(-1)}
                   disabled={!canPrev}
-                  aria-label="Tin trước"
+                  aria-label={L("Tin trước")}
                   className="flex h-12 w-12 items-center justify-center rounded-full border border-imperia-primary/25 text-imperia-primary transition duration-300 hover:bg-imperia-background-dark hover:text-white disabled:pointer-events-none disabled:invisible"
                 >
                   <ChevronIcon direction="left" />
@@ -139,7 +139,7 @@ export default function News({
                   type="button"
                   onClick={() => scrollByCard(1)}
                   disabled={!canNext}
-                  aria-label="Tin tiếp theo"
+                  aria-label={L("Tin tiếp theo")}
                   className="flex h-12 w-12 items-center justify-center rounded-full border border-imperia-primary/25 text-imperia-primary transition duration-300 hover:bg-imperia-background-dark hover:text-white disabled:pointer-events-none disabled:invisible"
                 >
                   <ChevronIcon direction="right" />
@@ -150,7 +150,7 @@ export default function News({
                 to={moreHref}
                 className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-imperia-primary hover:text-imperia-secondary"
               >
-                Xem thêm <ChevronIcon />
+                {L("Xem thêm")} <ChevronIcon />
               </Link>
             </div>
 
@@ -175,13 +175,13 @@ export default function News({
                       {item.image_url && (
                         <Image
                           src={item.image_url}
-                          alt={item.title}
+                          alt={L(item.title)}
                           loading="lazy"
                           className="h-full w-full object-cover transition duration-500 hover:scale-105"
                         />
                       )}
                       <span className="absolute bottom-3 left-3 rounded-full bg-imperia-background-dark px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                        {item.tag}
+                        {L(item.tag)}
                       </span>
                     </Link>
 
@@ -194,17 +194,17 @@ export default function News({
                           to={href}
                           className="hover:text-imperia-secondary"
                         >
-                          {item.title}
+                          {L(item.title)}
                         </Link>
                       </h3>
                       <p className="mt-2 line-clamp-2 text-sm text-imperia-black/80">
-                        {item.excerpt}
+                        {L(item.excerpt)}
                       </p>
                       <Link
                         to={href}
                         className="mt-auto inline-flex min-h-11 items-center pt-2 text-sm font-bold text-imperia-primary hover:text-imperia-secondary"
                       >
-                        Xem chi tiết →
+                        {L("Xem chi tiết →")}
                       </Link>
                     </div>
                   </article>

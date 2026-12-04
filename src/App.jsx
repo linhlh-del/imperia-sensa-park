@@ -30,7 +30,7 @@ import { SalesPolicy, HomeFaq } from "./components/sections/DecisionSections";
 import { hrefForSection, sectionForPath } from "./lib/sections";
 import { sendLead, validateLeadForm } from "./lib/lead";
 import { trackLead, trackPopupOpen, useRouteTracking } from "./lib/gtm";
-import { cmsLayout, site, t } from "./cms/content";
+import { cmsLayout, L, site, t } from "./cms/content";
 import { HOME_SECTIONS } from "./cms/schema";
 import useSectionPaging from "./lib/useSectionPaging";
 import { fitSections } from "./lib/fitSections";
@@ -268,7 +268,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Bỏ qua menu, đến nội dung chính</a>
+      <a className="skip-link" href="#main-content">{L("Bỏ qua menu, đến nội dung chính")}</a>
       <RouteSeo />
       <ScrollEffects />
       <PhraseGlue />

@@ -16,6 +16,7 @@ import {
   getRelated,
   formatDate,
 } from "../services/newsService";
+import { L } from "../cms/content";
 
 function Shell({ children, onLead }) {
   return (
@@ -40,7 +41,7 @@ export default function NewsDetailPage({ onLead }) {
       .catch((err) => {
         console.error("Lỗi tải bài viết:", err);
         if (!cancelled)
-          setFetchError("Không tải được bài viết. Vui lòng thử lại.");
+          setFetchError(L("Không tải được bài viết. Vui lòng thử lại."));
       });
     return () => {
       cancelled = true;
@@ -75,7 +76,7 @@ export default function NewsDetailPage({ onLead }) {
     return (
       <Shell onLead={onLead}>
         <p className="text-center text-imperia-black/60">
-          Đang tải bài viết...
+          {L("Đang tải bài viết...")}
         </p>
       </Shell>
     );
@@ -93,12 +94,12 @@ export default function NewsDetailPage({ onLead }) {
     return (
       <Shell onLead={onLead}>
         <div className="text-center">
-          <h1 className="section-title">Không tìm thấy bài viết</h1>
+          <h1 className="section-title">{L("Không tìm thấy bài viết")}</h1>
           <p className="section-subtitle mx-auto text-center">
-            Đường dẫn không hợp lệ hoặc bài viết đã bị gỡ.
+            {L("Đường dẫn không hợp lệ hoặc bài viết đã bị gỡ.")}
           </p>
           <Link to="/tin-tuc" className="btn-base btn-primary mt-6">
-            Quay lại Tin tức
+            {L("Quay lại Tin tức")}
           </Link>
         </div>
       </Shell>
@@ -139,7 +140,7 @@ export default function NewsDetailPage({ onLead }) {
               <button
                 type="button"
                 onClick={handleFacebookShare}
-                aria-label="Chia sẻ lên Facebook"
+                aria-label={L("Chia sẻ lên Facebook")}
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-imperia-primary/25 text-imperia-primary transition hover:bg-imperia-background-dark hover:text-white"
               >
                 <svg
@@ -158,7 +159,7 @@ export default function NewsDetailPage({ onLead }) {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                aria-label="Sao chép liên kết"
+                aria-label={L("Sao chép liên kết")}
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-imperia-primary/25 text-imperia-primary transition hover:bg-imperia-background-dark hover:text-white"
               >
                 <svg
@@ -176,7 +177,7 @@ export default function NewsDetailPage({ onLead }) {
               </button>
               {copied && (
                 <span className="self-center text-xs font-bold text-imperia-primary lg:self-start">
-                  Đã copy link
+                  {L("Đã copy link")}
                 </span>
               )}
             </div>
@@ -262,7 +263,7 @@ export default function NewsDetailPage({ onLead }) {
             {/* Sidebar */}
             <aside>
               <p className="mb-5 text-xs font-bold uppercase tracking-widest text-imperia-secondary">
-                Điểm nổi bật
+                {L("Điểm nổi bật")}
               </p>
               <div className="flex flex-col gap-4">
                 {highlights.map((h) => (
@@ -291,7 +292,7 @@ export default function NewsDetailPage({ onLead }) {
         <section className="border-t border-imperia-primary/10 bg-white py-16 md:py-20">
           <div className="container-page">
             <div className="mx-auto mb-10 max-w-xl text-center">
-              <h2 className="section-title">Bài viết liên quan</h2>
+              <h2 className="section-title">{L("Bài viết liên quan")}</h2>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
