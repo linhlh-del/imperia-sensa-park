@@ -2,36 +2,52 @@
   "_note": "Nội dung riêng sensapark-residences.vn — góc tiếp cận: đầu tư / cho thuê, vị trí kết nối khu Đông (Võ Chí Công, Khu Công nghệ cao, Thủ Thiêm) và phương án tài chính. Gộp khi build domain này: CMS sites[domain] > file này > CMS chung > mặc định trong code (src/cms/content.js). Dữ kiện lấy từ repo (topicContent, project.js, salesPolicy.js) — không thêm số liệu, giá, pháp lý mới.",
   "seo": {
     "/": {
-      "title": "Sensa Park Võ Chí Công | Căn hộ khu Đông TP.HCM của MIK",
-      "description": "Sensa Park của MIK Group mặt tiền Võ Chí Công, khu Đông TP.HCM: 922 căn hộ, 5 phút tới Khu Công nghệ cao, chiết khấu đến 14%. Nhận bảng giá và phân tích!"
+      "vi": {
+        "title": "Sensa Park Võ Chí Công | Căn hộ khu Đông TP.HCM của MIK",
+        "description": "Sensa Park của MIK Group mặt tiền Võ Chí Công, khu Đông TP.HCM: 922 căn hộ, 5 phút tới Khu Công nghệ cao, chiết khấu đến 14%. Nhận bảng giá và phân tích!"
+      }
     },
     "/tong-quan": {
-      "title": "Sensa Park khu Đông | Hồ sơ dự án cho nhà đầu tư",
-      "description": "Hồ sơ dự án Sensa Park tại Phước Long, khu Đông TP.HCM: quy hoạch 1/500, quy mô 922 căn hộ, đơn vị phát triển MIK Group và các mốc khởi công, bàn giao."
+      "vi": {
+        "title": "Sensa Park khu Đông | Hồ sơ dự án cho nhà đầu tư",
+        "description": "Hồ sơ dự án Sensa Park tại Phước Long, khu Đông TP.HCM: quy hoạch 1/500, quy mô 922 căn hộ, đơn vị phát triển MIK Group và các mốc khởi công, bàn giao."
+      }
     },
     "/faq": {
-      "title": "Sensa Park hỏi đáp | Pháp lý, giá, thanh toán, cho thuê",
-      "description": "Hỏi đáp về Sensa Park cho người mua đầu tư: vị trí kết nối, loại căn dễ cho thuê, cách đọc mặt bằng, giá tham khảo, phương thức thanh toán và pháp lý."
+      "vi": {
+        "title": "Sensa Park hỏi đáp | Pháp lý, giá, thanh toán, cho thuê",
+        "description": "Hỏi đáp về Sensa Park cho người mua đầu tư: vị trí kết nối, loại căn dễ cho thuê, cách đọc mặt bằng, giá tham khảo, phương thức thanh toán và pháp lý."
+      }
     },
     "/vi-tri": {
-      "title": "Vị trí Sensa Park | Trục Vành đai 2 Võ Chí Công, khu Đông",
-      "description": "Sensa Park trên trục Vành đai 2 Võ Chí Công, phường Phước Long: 5 phút tới Khu Công nghệ cao, 15 phút tới Thủ Thiêm, gần ga metro số 6 dự kiến. Xem bản đồ!"
+      "vi": {
+        "title": "Vị trí Sensa Park | Trục Vành đai 2 Võ Chí Công, khu Đông",
+        "description": "Sensa Park trên trục Vành đai 2 Võ Chí Công, phường Phước Long: 5 phút tới Khu Công nghệ cao, 15 phút tới Thủ Thiêm, gần ga metro số 6 dự kiến. Xem bản đồ!"
+      }
     },
     "/tien-ich": {
-      "title": "Tiện ích Sensa Park | 44 tiện ích tăng giá trị cho thuê",
-      "description": "44 tiện ích nội khu Sensa Park: hồ bơi Aura Flow, Business Lounge & Coworking, gym, Himalaya Salt Room, Sensa Lake — điểm cộng với khách thuê ở khu Đông."
+      "vi": {
+        "title": "Tiện ích Sensa Park | 44 tiện ích tăng giá trị cho thuê",
+        "description": "44 tiện ích nội khu Sensa Park: hồ bơi Aura Flow, Business Lounge & Coworking, gym, Himalaya Salt Room, Sensa Lake — điểm cộng với khách thuê ở khu Đông."
+      }
     },
     "/mat-bang": {
-      "title": "Mặt bằng Sensa Park | Studio, 1PN+ cho thuê, 3PN, Duplex",
-      "description": "Mặt bằng Sensa Park tháp Sensa A, Sensa B: 20 căn mỗi tầng, Studio và 1PN+ hợp cho thuê, 2PN, 3PN, Duplex với diện tích GFA, NFA từng căn. Tải mặt bằng!"
+      "vi": {
+        "title": "Mặt bằng Sensa Park | Studio, 1PN+ cho thuê, 3PN, Duplex",
+        "description": "Mặt bằng Sensa Park tháp Sensa A, Sensa B: 20 căn mỗi tầng, Studio và 1PN+ hợp cho thuê, 2PN, 3PN, Duplex với diện tích GFA, NFA từng căn. Tải mặt bằng!"
+      }
     },
     "/bang-gia": {
-      "title": "Bảng giá Sensa Park | Chiết khấu 14%, hỗ trợ lãi 24 tháng",
-      "description": "Bảng giá Sensa Park tham khảo từ khoảng 3,4 tỷ, 4 phương thức thanh toán, chiết khấu đến 14%, hỗ trợ lãi suất 24 tháng. Ước tính dòng tiền trả góp tại đây."
+      "vi": {
+        "title": "Bảng giá Sensa Park | Chiết khấu 14%, hỗ trợ lãi 24 tháng",
+        "description": "Bảng giá Sensa Park tham khảo từ khoảng 3,4 tỷ, 4 phương thức thanh toán, chiết khấu đến 14%, hỗ trợ lãi suất 24 tháng. Ước tính dòng tiền trả góp tại đây."
+      }
     },
     "/tin-tuc": {
-      "title": "Tin thị trường Sensa Park | MIK Group khu Đông",
-      "description": "Tin mới về Sensa Park và thị trường khu Đông TP.HCM: tiến độ khởi công, hạ tầng Võ Chí Công, chiến lược của MIK Group và sự kiện mở bán cho nhà đầu tư."
+      "vi": {
+        "title": "Tin thị trường Sensa Park | MIK Group khu Đông",
+        "description": "Tin mới về Sensa Park và thị trường khu Đông TP.HCM: tiến độ khởi công, hạ tầng Võ Chí Công, chiến lược của MIK Group và sự kiện mở bán cho nhà đầu tư."
+      }
     }
   },
   "texts": {

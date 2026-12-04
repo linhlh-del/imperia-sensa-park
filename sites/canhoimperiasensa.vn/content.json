@@ -2,36 +2,52 @@
   "_note": "Nội dung riêng canhoimperiasensa.vn — góc tiếp cận: căn hộ an cư cho gia đình (tiện ích nội khu, không gian sống, chọn căn theo nhu cầu). Gộp khi build domain này: CMS sites[domain] > file này > CMS chung > mặc định trong code (src/cms/content.js). Khoá texts: khoá UI (src/cms/ui.js), site.* (src/data/project.js), page.<path>.h1|intro, topic.<path>.<id>, và các khoá tx(...) trong component. Dữ kiện lấy từ repo (topicContent, project.js) — không thêm số liệu mới.",
   "seo": {
     "/": {
-      "title": "Căn hộ Imperia Sensa Phước Long | Tổ ấm xanh của MIK",
-      "description": "Căn hộ Imperia Sensa tại phường Phước Long, TP.HCM: tổ ấm cho gia đình trẻ với hơn 40 tiện ích nội khu, hồ bơi, sân chơi trẻ em. Nhận thông tin căn hộ ngay!"
+      "vi": {
+        "title": "Căn hộ Imperia Sensa Phước Long | Tổ ấm xanh của MIK",
+        "description": "Căn hộ Imperia Sensa tại phường Phước Long, TP.HCM: tổ ấm cho gia đình trẻ với hơn 40 tiện ích nội khu, hồ bơi, sân chơi trẻ em. Nhận thông tin căn hộ ngay!"
+      }
     },
     "/tong-quan": {
-      "title": "Căn hộ Imperia Sensa | Thông tin dự án cho gia đình",
-      "description": "Thông tin căn hộ Imperia Sensa tại phường Phước Long, TP.HCM cho gia đình: hai phân khu, loại căn, tiện ích nội khu và tài liệu nên xem trước khi chọn căn."
+      "vi": {
+        "title": "Căn hộ Imperia Sensa | Thông tin dự án cho gia đình",
+        "description": "Thông tin căn hộ Imperia Sensa tại phường Phước Long, TP.HCM cho gia đình: hai phân khu, loại căn, tiện ích nội khu và tài liệu nên xem trước khi chọn căn."
+      }
     },
     "/faq": {
-      "title": "Hỏi đáp căn hộ Imperia Sensa | Gia đình cần biết gì?",
-      "description": "Giải đáp thắc mắc của gia đình về căn hộ Imperia Sensa: vị trí, loại căn hộ, tiện ích cho trẻ nhỏ, cách xem mặt bằng và thông tin cần có khi nhận bảng giá."
+      "vi": {
+        "title": "Hỏi đáp căn hộ Imperia Sensa | Gia đình cần biết gì?",
+        "description": "Giải đáp thắc mắc của gia đình về căn hộ Imperia Sensa: vị trí, loại căn hộ, tiện ích cho trẻ nhỏ, cách xem mặt bằng và thông tin cần có khi nhận bảng giá."
+      }
     },
     "/vi-tri": {
-      "title": "Căn hộ Imperia Sensa Võ Chí Công | Gần trường, gần việc",
-      "description": "Căn hộ Imperia Sensa mặt tiền Võ Chí Công, phường Phước Long, TP.HCM: gần trường quốc tế, bệnh viện, 5 phút tới Khu Công nghệ cao. Xem bản đồ quanh nhà!"
+      "vi": {
+        "title": "Căn hộ Imperia Sensa Võ Chí Công | Gần trường, gần việc",
+        "description": "Căn hộ Imperia Sensa mặt tiền Võ Chí Công, phường Phước Long, TP.HCM: gần trường quốc tế, bệnh viện, 5 phút tới Khu Công nghệ cao. Xem bản đồ quanh nhà!"
+      }
     },
     "/tien-ich": {
-      "title": "Tiện ích căn hộ Imperia Sensa | Sân chơi, hồ bơi cho bé",
-      "description": "Hơn 40 tiện ích nội khu căn hộ Imperia Sensa cho cả nhà: hồ bơi trẻ em, sân chơi Joy Yard, Wonder Club, phòng gym, đường dạo ven hồ. Đăng ký tham quan ngay!"
+      "vi": {
+        "title": "Tiện ích căn hộ Imperia Sensa | Sân chơi, hồ bơi cho bé",
+        "description": "Hơn 40 tiện ích nội khu căn hộ Imperia Sensa cho cả nhà: hồ bơi trẻ em, sân chơi Joy Yard, Wonder Club, phòng gym, đường dạo ven hồ. Đăng ký tham quan ngay!"
+      }
     },
     "/mat-bang": {
-      "title": "Mặt bằng căn hộ Imperia Sensa | Chọn căn 2PN, 3PN cho nhà",
-      "description": "Mặt bằng căn hộ Imperia Sensa tháp Sensa A, Sensa B: chọn Studio, 1PN+, 2PN, 3PN, Duplex theo số người ở, xem diện tích GFA, NFA từng căn. Nhận mặt bằng ngay!"
+      "vi": {
+        "title": "Mặt bằng căn hộ Imperia Sensa | Chọn căn 2PN, 3PN cho nhà",
+        "description": "Mặt bằng căn hộ Imperia Sensa tháp Sensa A, Sensa B: chọn Studio, 1PN+, 2PN, 3PN, Duplex theo số người ở, xem diện tích GFA, NFA từng căn. Nhận mặt bằng ngay!"
+      }
     },
     "/bang-gia": {
-      "title": "Giá căn hộ Imperia Sensa | Kế hoạch tài chính cho gia đình",
-      "description": "Giá căn hộ Imperia Sensa tham khảo theo loại căn và công cụ ước tính khoản vay giúp gia đình lên kế hoạch trả góp hàng tháng cho căn hộ tại Phước Long."
+      "vi": {
+        "title": "Giá căn hộ Imperia Sensa | Kế hoạch tài chính cho gia đình",
+        "description": "Giá căn hộ Imperia Sensa tham khảo theo loại căn và công cụ ước tính khoản vay giúp gia đình lên kế hoạch trả góp hàng tháng cho căn hộ tại Phước Long."
+      }
     },
     "/tin-tuc": {
-      "title": "Tin căn hộ Imperia Sensa | Cập nhật cho gia đình",
-      "description": "Tin mới về căn hộ Imperia Sensa tại Phước Long: tiến độ xây dựng, tiện ích nội khu và sự kiện của MIK Group dành cho các gia đình đang tìm tổ ấm ở khu Đông."
+      "vi": {
+        "title": "Tin căn hộ Imperia Sensa | Cập nhật cho gia đình",
+        "description": "Tin mới về căn hộ Imperia Sensa tại Phước Long: tiến độ xây dựng, tiện ích nội khu và sự kiện của MIK Group dành cho các gia đình đang tìm tổ ấm ở khu Đông."
+      }
     }
   },
   "texts": {
