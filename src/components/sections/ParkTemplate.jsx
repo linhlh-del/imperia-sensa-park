@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Image from "../ui/Image";
-import { img, site, t } from "../../cms/content";
+import { img, site, t, tx } from "../../cms/content";
 import { cmsGallery as gallery } from "../../cms/content";
 
 /* ============================================================
@@ -125,7 +125,7 @@ export function ParkAmenities() {
     <section id="tien-ich" className="park-section q-concept">
       <div className="container-page">
         <div className="q-head-row">
-          <QHeading label="Sống trọn những điều yêu thích" lead="Từ cảnh quan xanh đến tiện ích nghỉ dưỡng, vận động và kết nối — khám phá những không gian dành cho mỗi ngày tại Sensa." />
+          <QHeading label={tx("concept.label", "Sống trọn những điều yêu thích")} lead={tx("concept.lead", "Từ cảnh quan xanh đến tiện ích nghỉ dưỡng, vận động và kết nối — khám phá những không gian dành cho mỗi ngày tại Sensa.")} />
           <div className="q-actions"><Link to="/tien-ich" className="btn-base btn-primary">Khám phá toàn bộ tiện ích →</Link></div>
         </div>
       </div>
@@ -207,7 +207,7 @@ export function ParkGallery() {
     <section id="hinhanh" className="park-section q-gallery" aria-roledescription="carousel" aria-label="Gallery Imperia Sensa Park">
       <div className="container-page">
         <div className="q-head-row">
-          <QHeading label="Gallery Imperia Sensa Park" lead="Phối cảnh ngoại cảnh, tiện ích nội khu và căn hộ mẫu — bấm vào ảnh để xem lớn." />
+          <QHeading label={tx("gallery.label", "Gallery Imperia Sensa Park")} lead={tx("gallery.lead", "Phối cảnh ngoại cảnh, tiện ích nội khu và căn hộ mẫu — bấm vào ảnh để xem lớn.")} />
           <div className="q-carousel-nav">
             <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label="Ảnh trước">←</button>
             <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label="Ảnh tiếp theo">→</button>
@@ -242,7 +242,7 @@ export function ParkResidences() {
     <section id="mat-bang" className="park-section q-residences">
       <div className="container-page">
         <div className="q-head-row">
-          <QHeading label="Mặt bằng căn hộ Imperia Sensa Park" lead="Khám phá mặt bằng hai tháp Sensa A và Sensa B. Chọn loại căn và đối chiếu bản vẽ chi tiết theo nhu cầu sử dụng." />
+          <QHeading label={tx("residences.label", "Mặt bằng căn hộ Imperia Sensa Park")} lead={tx("residences.lead", "Khám phá mặt bằng hai tháp Sensa A và Sensa B. Chọn loại căn và đối chiếu bản vẽ chi tiết theo nhu cầu sử dụng.")} />
           <div className="q-actions"><Link to="/mat-bang" className="btn-base btn-primary">Khám phá mặt bằng tương tác →</Link></div>
         </div>
         <div className="park-residences">

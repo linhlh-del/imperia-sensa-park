@@ -6,7 +6,7 @@
    Bật khi có VITE_CMS_COLLECT_URL (vite.config.js tự đặt từ CMS_SUPABASE_URL lúc build).
    ============================================================ */
 const URL_ = import.meta.env?.VITE_CMS_COLLECT_URL || '';
-const PROJECT = import.meta.env?.VITE_CMS_PROJECT || 'norton-park';
+const PROJECT = import.meta.env?.VITE_CMS_PROJECT || 'sensa-park';
 const SESSION_MS = 30 * 60 * 1000;
 const HEARTBEAT_MS = 30 * 1000;
 
@@ -73,9 +73,12 @@ function flush() {
   if (queue.length) flush();
 }
 
+/* ?no_track=1 (src/lib/gtm.js lưu localStorage no_track=1) → máy nội bộ, không ghi gì */
+const noTrack = () => { try { return localStorage.getItem('no_track') === '1'; } catch { return false; } };
+
 /** Ghi 1 sự kiện (gửi theo lô sau ~2 giây hoặc ngay khi rời trang) */
 export function cmsTrack(type, label = '') {
-  if (!URL_ || typeof window === 'undefined' || !ctx) return;
+  if (!URL_ || typeof window === 'undefined' || !ctx || noTrack()) return;
   ctx = { ...ctx, ...session() };
   queue.push({ type, label: String(label).slice(0, 120), path: location.pathname, ts: Date.now() });
   if (type === 'lead' || type === 'leave') flush();
@@ -94,9 +97,13 @@ function onClick(e) {
   else if (el.tagName === 'BUTTON' && el.type !== 'submit') cmsTrack('cta_click', el.textContent.trim().slice(0, 60));
 }
 
-/** Khởi động tracker: heartbeat + section_view + leave. clicks: tự ghi nhận bấm nút / gọi / Zalo */
-export function initCmsTracker({ clicks = false } = {}) {
-  if (!URL_ || typeof window === 'undefined' || ctx) return;
+/** Khởi động tracker: heartbeat + leave (+ section_view, clicks nếu bật).
+ *  Sensa: sections=false, clicks=false — section_view / cta_click / form_start / lead / pageview do src/lib/gtm.js gọi cmsTrack (một chỗ). */
+export function initCmsTracker({ clicks = false, sections = true } = {}) {
+  if (!URL_ || typeof window === 'undefined' || window.__PRERENDER__ || ctx) return;
+  /* ?no_track=1 xử lý trước tracker (gtm.js) — đọc lại ở đây phòng trường hợp gọi riêng */
+  try { const q = new URLSearchParams(location.search).get('no_track'); if (q === '1') localStorage.setItem('no_track', '1'); if (q === '0') localStorage.removeItem('no_track'); } catch { /* bỏ qua */ }
+  if (noTrack()) return;
   ctx = session();
   if (clicks) document.addEventListener('click', onClick, { capture: true, passive: true });
 
@@ -104,6 +111,7 @@ export function initCmsTracker({ clicks = false } = {}) {
   addEventListener('pagehide', () => { cmsTrack('leave'); flush(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
+  if (!sections) return;
   /* section khách đã xem tới (mỗi section 1 lần / trang) */
   const seen = new Set();
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {

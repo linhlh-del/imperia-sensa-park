@@ -13,14 +13,40 @@ import { FILTERS, GALLERY_ITEMS } from '../data/dataAmenities';
 import UI from './ui';
 import { applyList, inLists } from './lists-core';
 import { CMS_LISTS } from './lists';
-import { resolveSiteContent, siteHost } from './site-content';
+import { SITE_GROUPS, resolveSiteContent, siteHost, siteOverride } from './site-content';
+/* sites/<domain>/content.json của domain đang build (plugin sensa-site-content trong vite.config.js; không có file → {}) */
+import siteFile from 'virtual:site-content';
 
 const files = import.meta.glob('../generated/cms-content.json', { eager: true, import: 'default' });
+const host = siteHost(import.meta.env?.VITE_SITE_URL);
+
+/* Thứ tự gộp khi build domain X: CMS sites[X] > sites/X/content.json > CMS chung > mặc định trong code.
+   Hai lớp ghi đè (file + CMS sites[X]) gộp với nhau bằng chính resolveSiteContent (file là "chung", CMS sites[X] là "riêng"),
+   chỉ giữ các nhóm SITE_GROUPS, rồi đặt vào content.sites[X] trước khi gộp lên nội dung chung như cũ. */
+function withSiteFile(content) {
+  const fileLayer = siteFile && typeof siteFile === 'object' ? siteFile : {};
+  if (!host || !Object.keys(fileLayer).length) return content;
+  const cmsSite = siteOverride(content, host);
+  const merged = resolveSiteContent({ ...fileLayer, sites: cmsSite ? { [host]: cmsSite } : {} }, host);
+  const layer = Object.fromEntries(SITE_GROUPS.filter((g) => merged[g] != null).map((g) => [g, merged[g]]));
+  /* sites[X] (đúng tên host) được siteOverride ưu tiên hơn sites["www.X"] */
+  return { ...content, sites: { ...(content.sites || {}), [host]: layer } };
+}
+
 /* nội dung chung + lớp riêng của domain đang build (VITE_SITE_URL trong sites/<domain>/site.env) */
-export const cms = resolveSiteContent(Object.values(files)[0] || {}, siteHost(import.meta.env?.VITE_SITE_URL));
+export const cms = resolveSiteContent(withSiteFile(Object.values(files)[0] || {}), host);
 
 /* site chỉ có tiếng Việt: giá trị là chuỗi (hoặc { vi }) */
 const pick = (v) => (v == null ? undefined : typeof v === 'string' ? v : v.vi || undefined);
+
+/** Chữ có mặc định ngay tại chỗ dùng (tiêu đề trang chủ đề, mục bài viết…): CMS / content.json → fallback */
+export const tx = (key, fallback) => pick(cms.texts?.[key]) ?? fallback;
+
+/** Như tx nhưng nhiều dòng (mỗi dòng một đoạn) → mảng */
+export const txList = (key, fallback = []) => {
+  const v = pick(cms.texts?.[key]);
+  return v == null ? fallback : v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+};
 
 /** Chữ giao diện: CMS → mặc định (ui.js). t('loan.title') hoặc t('floor.subtitle', { n: 20 }) */
 export function t(key, vars) {

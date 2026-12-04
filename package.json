@@ -14,7 +14,9 @@
     "preview": "vite preview",
     "seo:check": "node scripts/seo-check.mjs",
     "audit:ui": "node scripts/audit-ui.mjs",
-    "preview:static": "node scripts/serve-dist.mjs"
+    "preview:static": "node scripts/serve-dist.mjs",
+    "audit:domains": "node scripts/audit-domains.mjs",
+    "content:diff": "node scripts/content-diff.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -24,11 +26,12 @@
     "react-dom": "latest",
     "react-router-dom": "^7.18.3",
     "tailwindcss": "3.4.17",
-    "vite": "latest"
+    "vite": "latest",
+    "web-vitals": "^4.2.4"
   },
   "devDependencies": {
-    "puppeteer": "^24.0.0",
     "@sparticuz/chromium": "^153.0.0",
+    "puppeteer": "^24.0.0",
     "puppeteer-core": "^25.16.0"
   },
   "engines": {

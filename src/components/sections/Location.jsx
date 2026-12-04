@@ -1,6 +1,6 @@
 import TopicLink from "../ui/TopicLink";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { t } from "../../cms/content";
+import { t, tx } from "../../cms/content";
 import { QHeading } from "./ParkTemplate";
 
 const LocationMap = lazy(() => import("./LocationMap"));
@@ -22,7 +22,7 @@ export default function Location({ data, variant = "map-right" }) {
   return <section id="vi-tri" data-section="location" className={`park-section q-location ${variant === "map-left" ? "is-map-left" : ""}`}>
     <div className="container-page q-location-grid">
       <div className="q-location-copy">
-        <QHeading light label="Vị trí Imperia Sensa Park" title={data.title} lead={data.subtitle}>
+        <QHeading light label={tx("location.label", "Vị trí Imperia Sensa Park")} title={data.title} lead={data.subtitle}>
           <span className="sr-only">{t("location.seo")}</span>
         </QHeading>
         <ul className="q-distances">{data.distances.map(([time, label]) => (

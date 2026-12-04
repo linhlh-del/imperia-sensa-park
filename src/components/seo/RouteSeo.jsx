@@ -16,7 +16,6 @@ import {
   toAbsoluteUrl,
 } from "../../lib/seo";
 import { cmsSeo } from "../../cms/content";
-import { cmsPageView } from "../../lib/cmsTracker";
 import { sectionForPath } from "../../lib/sections";
 
 const toIso = (date) => (date ? `${date}T08:00:00+07:00` : undefined);
@@ -45,7 +44,6 @@ export default function RouteSeo() {
   useEffect(() => {
     const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 
-    cmsPageView(path);
     /* title / description / ảnh chia sẻ chỉnh trong CMS (SEO từng trang) */
     const o = cmsSeo(path);
     const seoOverride = {
@@ -71,6 +69,9 @@ export default function RouteSeo() {
     const subpage = SUBPAGES.find((p) => p.path === path);
     if (subpage) {
       const url = toAbsoluteUrl(path);
+      /* title / description: CMS hoặc sites/<domain>/content.json (seo[path]) → mặc định SUBPAGES */
+      const pageTitle = seoOverride.title || subpage.title;
+      const pageDescription = seoOverride.description || subpage.description;
       applySeo({
         title: subpage.title,
         description: subpage.description,
@@ -85,8 +86,8 @@ export default function RouteSeo() {
               dateModified: CONTENT_UPDATED,
               "@id": `${url}#page`,
               url,
-              name: subpage.title,
-              description: subpage.description,
+              name: pageTitle,
+              description: pageDescription,
               inLanguage: "vi-VN",
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": `${SITE_URL}/#project` },
@@ -109,6 +110,7 @@ export default function RouteSeo() {
         title: `Tin tức & sự kiện ${SITE_NAME} | MIK Group`,
         description:
           "Theo dõi các thông báo mới nhất, tiến độ xây dựng và sự kiện nổi bật của dự án Imperia Sensa Park do MIK Group phát triển tại Khu Đông TP.HCM.",
+        ...seoOverride,
         path,
         jsonLd: {
           "@context": "https://schema.org",
@@ -117,7 +119,7 @@ export default function RouteSeo() {
               "@type": "CollectionPage",
               "@id": `${toAbsoluteUrl(path)}#page`,
               url: toAbsoluteUrl(path),
-              name: `Tin tức & sự kiện ${SITE_NAME}`,
+              name: seoOverride.title || `Tin tức & sự kiện ${SITE_NAME}`,
               inLanguage: "vi-VN",
               isPartOf: {
                 "@type": "WebSite",

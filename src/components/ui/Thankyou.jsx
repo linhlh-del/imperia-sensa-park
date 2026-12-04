@@ -1,17 +1,11 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { site } from "../../cms/content";
 
+/* Trang cảm ơn KHÔNG bắn conversion (đã gỡ gtag('event','conversion') AW-18110702521).
+   Conversion Google Ads bắn trong GTM theo sự kiện generate_lead (src/lib/gtm.js), có transaction_id để loại trùng —
+   xem deploy/TRACKING-SETUP.md. (Component này hiện không được route nào dùng; route /cam-on dùng sections/ThankYouPage.jsx.) */
 export default function ThankYou() {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (typeof window.gtag !== "function") return;
-
-    window.gtag("event", "conversion", {
-      send_to: "AW-18110702521/-Ew3CIv2suYcELnH7btD",
-    });
-  }, []);
 
   const handleBackHome = () => {
     navigate("/");

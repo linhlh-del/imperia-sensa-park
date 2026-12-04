@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Image from "../ui/Image";
-import { img, t } from "../../cms/content";
+import { img, t, tx } from "../../cms/content";
 import { AMENITIES, AMENITY_GROUPS } from "../../data/amenitiesMap";
 
 const MAP_DEFAULT = "/assets/responsive/utility-1920.webp";
@@ -64,7 +64,7 @@ export default function Amenities({ id = "tien-ich" }) {
     <section id={id} data-section="amenities-map" className="amx">
       <div className="container-page">
         <header className="amx-head">
-          <p className="amx-eyebrow">Hệ tiện ích nội khu · {AMENITIES.length} tiện ích</p>
+          <p className="amx-eyebrow">{tx("amenities.eyebrow", "Hệ tiện ích nội khu")} · {AMENITIES.length} tiện ích</p>
           <h2 className="amx-title">{t("amenities.title")}</h2>
           <p className="amx-lead">{t("amenities.subtitle")}</p>
         </header>

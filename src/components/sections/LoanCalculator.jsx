@@ -1,4 +1,4 @@
-import { trackEvent } from "../../lib/analytics";
+import { pushEvent } from "../../lib/gtm";
 import { useMemo, useState } from "react";
 import Button from "../ui/Button";
 import SectionHeading from "../ui/SectionHeading";
@@ -115,7 +115,7 @@ export default function LoanCalculator({ onLead }) {
   const [values, setValues] = useState(DEFAULTS);
   const set = (key) => (val) => {
     setValues((v) => ({ ...v, [key]: Number.isFinite(val) ? val : 0 }));
-    trackEvent("loan_calculator_use", { field: key });
+    pushEvent("loan_calculator_use", { field: key });
   };
   const result = useMemo(() => calcLoan(values), [values]);
   /* điện thoại: chi tiết khoản vay thu gọn — nhập liệu + 2 con số chính + CTA vừa 1 màn hình */

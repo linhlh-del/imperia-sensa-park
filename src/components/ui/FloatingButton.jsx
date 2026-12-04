@@ -136,6 +136,7 @@ function MobileStickyBar({ onLead, active }) {
   return (
     <nav
       ref={barRef}
+      data-cta-location="floating"
       aria-label="Liên hệ nhanh"
       className="mobile-sticky-bar fixed inset-x-0 bottom-0 z-[9999] flex border-t border-white/15 bg-imperia-primary text-white shadow-[0_-6px_24px_rgba(0,0,0,.18)] lg:hidden"
     >
@@ -291,6 +292,7 @@ export default function FloatingButtons({ onLead }) {
 
       {/* Máy tính (≥ 1280px): cột icon lối tắt mép trái, hiện sau hero, tô đậm section đang xem */}
       <nav
+        data-cta-location="floating"
         aria-label="Lối tắt tới các phần chính"
         className={`fixed left-4 top-1/2 z-[800] hidden -translate-y-1/2 transition-all duration-500 xl:block ${
           pastHero ? "opacity-100" : "pointer-events-none -translate-x-4 opacity-0"
@@ -327,6 +329,7 @@ export default function FloatingButtons({ onLead }) {
       <button
         type="button"
         onClick={toTop}
+        data-cta-location="floating"
         aria-label="Lên đầu trang"
         tabIndex={showTop && !hidden ? undefined : -1}
         aria-hidden={showTop && !hidden ? undefined : true}
@@ -339,6 +342,7 @@ export default function FloatingButtons({ onLead }) {
 
       {/* Cụm nút nổi cho desktop (≥ 1024px) — màu theo palette thương hiệu */}
       <div
+        data-cta-location="floating"
         aria-hidden={hidden || undefined}
         className={`fixed bottom-6 right-5 z-[900] hidden flex-col items-center gap-3 transition-[opacity,transform] duration-300 lg:flex ${
           hidden ? "pointer-events-none translate-x-4 opacity-0" : "opacity-100"

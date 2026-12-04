@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { SUBPAGES } from "../../lib/seo";
-import { site } from "../../cms/content";
+import { site, tx } from "../../cms/content";
 
 export default function Footer() {
   return (
@@ -24,7 +24,7 @@ export default function Footer() {
           </address>
         </div>
         <div>
-          <h2 className="font-bold">Dự án</h2>
+          <h2 className="font-bold">{tx("footer.projectTitle", "Dự án")}</h2>
           <div className="mt-4 grid gap-1 text-sm text-white/90">
             {SUBPAGES.map((p) => (
               <Link key={p.path} to={p.path} className="inline-flex min-h-11 items-center hover:text-imperia-cream">
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          <h2 className="font-bold">Khám phá</h2>
+          <h2 className="font-bold">{tx("footer.exploreTitle", "Khám phá")}</h2>
           <div className="mt-4 grid gap-1 text-sm text-white/90">
             {[
               ["#tong-quan", "Tổng quan"],

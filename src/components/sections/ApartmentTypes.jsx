@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { UNITS_A, UNITS_B } from "../../data/sensaAFloorData";
 import { LAYOUT_IMAGES, PENDING_LAYOUT_UNITS, UNIT_FLOOR_LAYOUT_IMAGES, UNIT_LAYOUT_IMAGES } from "../../data/apartmentLayouts";
-import { cmsGallery as gallery } from "../../cms/content";
+import { cmsGallery as gallery, tx } from "../../cms/content";
 
 /* ============================================================
    Loại căn hộ + thông tin từng căn tầng điển hình (Sensa A, Sensa B).
@@ -142,7 +142,7 @@ export default function ApartmentTypes({ onLead, compact = false, showUnits = !c
           <span className="apt-zoom">Phóng to layout ↗</span>
         </button>
         <div className="apt-info">
-          <p className="park-eyebrow">Căn hộ The Sensa</p>
+          <p className="park-eyebrow">{tx("apartments.eyebrow", "Căn hộ The Sensa")}</p>
           <h3>Căn hộ {info.name}</h3>
           <p className="apt-summary">{info.summary}</p>
           <dl className="apt-specs">
@@ -184,7 +184,7 @@ function UnitTable({ focusType, onOpen }) {
     <section id="can-ho-chi-tiet" className="apt-units scroll-mt-28" aria-labelledby="apt-units-title">
       <div className="apt-units-head">
         <div>
-          <h3 id="apt-units-title">Thông tin từng căn hộ tầng điển hình</h3>
+          <h3 id="apt-units-title">{tx("apartments.unitsTitle", "Thông tin từng căn hộ tầng điển hình")}</h3>
           <p>{ALL_UNITS.length} mã căn của hai tháp Sensa A và Sensa B. Bấm vào một căn để xem layout và diện tích.</p>
         </div>
         <div className="apt-filters">

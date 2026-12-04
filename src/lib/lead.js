@@ -67,7 +67,7 @@ function attribution() {
 
 /**
  * Gửi lead của 1 form. form_type lấy từ data-form-type của <form>.
- * Trả { ok: true } hoặc { ok: false, error }. Thiếu endpoint trả lỗi, không báo thành công giả.
+ * Trả { ok: true, id? } hoặc { ok: false, error }. Thiếu endpoint trả lỗi, không báo thành công giả.
  */
 export async function sendLead(form) {
   const fd = new FormData(form);
@@ -99,7 +99,9 @@ export async function sendLead(form) {
     });
     const out = await res.json().catch(() => null);
     if (!res.ok || !out?.success) return { ok: false, error: out?.error };
-    return { ok: true };
+    /* id lead do Worker trả (nếu có) → transaction_id của generate_lead (Google Ads loại trùng) */
+    const id = out.id ?? out.lead_id ?? out.leadId;
+    return { ok: true, id: id != null ? String(id) : undefined };
   } catch {
     return { ok: false };
   }

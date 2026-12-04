@@ -15,6 +15,7 @@ import {
   formatDate,
 } from "../services/newsService";
 import { useEffect, useState } from "react";
+import { tx } from "../cms/content";
 
 function StateShell({ children, onLead }) {
   return (
@@ -83,21 +84,20 @@ export default function NewsPage({ onLead }) {
         <section className="bg-imperia-background-dark py-16 text-center text-white md:py-20">
           <div className="container-page">
             <span className="eyebrow justify-center text-imperia-accent before:bg-imperia-accent">
-              Cập nhật dự án
+              {tx("newsPage.eyebrow", "Cập nhật dự án")}
             </span>
             <h1 className="section-title section-title-light">
-              Tin tức &amp; sự kiện
+              {tx("newsPage.title", "Tin tức & sự kiện")}
             </h1>
             <p className="section-subtitle section-subtitle-light mx-auto text-center">
-              Theo dõi các thông báo mới nhất, tiến độ xây dựng và sự kiện nổi
-              bật của dự án.
+              {tx("newsPage.subtitle", "Theo dõi các thông báo mới nhất, tiến độ xây dựng và sự kiện nổi bật của dự án.")}
             </p>
           </div>
         </section>
 
         {/* Featured + highlights */}
         <section className="container-page section-y">
-          <h2 className="sr-only">Tin tức nổi bật Imperia Sensa Park</h2>
+          <h2 className="sr-only">{tx("newsPage.featured", "Tin tức nổi bật Imperia Sensa Park")}</h2>
           <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
           <article className="rounded-[24px] border border-imperia-primary/10 bg-white shadow-soft">
             <Link
@@ -165,7 +165,7 @@ export default function NewsPage({ onLead }) {
         {/* Grid */}
         <section className="container-page pb-24">
           <h2 className="eyebrow justify-center before:hidden">
-            Tất cả bài viết
+            {tx("newsPage.all", "Tất cả bài viết")}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {grid.map((item) => (

@@ -22,7 +22,7 @@ import Button from "../components/ui/Button";
 import { SUBPAGES } from "../lib/seo";
 import { clearPhoneError } from "../lib/lead";
 import FormExtras from "../components/ui/FormExtras";
-import { site, t } from "../cms/content";
+import { site, t, tx, txList } from "../cms/content";
 
 // tên file viết thường: Vercel (Linux) phân biệt hoa/thường, "sensa-A..." 404 dù macOS (dev) không báo lỗi
 const FLOOR_PLAN_IMAGES = {
@@ -39,10 +39,9 @@ function PriceSurveyForm({ onSubmit }) {
     <section id="dang-ky-bang-gia" className="section-y bg-imperia-cream">
       <div className="container-page grid gap-10 lg:grid-cols-2">
         <div>
-          <h2 className="section-title">Nhận bảng tính giá theo nhu cầu</h2>
+          <h2 className="section-title">{tx("survey.title", "Nhận bảng tính giá theo nhu cầu")}</h2>
           <p className="section-subtitle">
-            Chọn loại căn và ngân sách dự kiến, chuyên viên sẽ gửi bảng giá,
-            phương án thanh toán và dòng tiền phù hợp nhất cho bạn.
+            {tx("survey.subtitle", "Chọn loại căn và ngân sách dự kiến, chuyên viên sẽ gửi bảng giá, phương án thanh toán và dòng tiền phù hợp nhất cho bạn.")}
           </p>
         </div>
         <form
@@ -137,8 +136,8 @@ const CONTENT = {
         <FloorPlan images={FLOOR_PLAN_IMAGES} onLead={onLead} />
         <section id="loai-can-ho" className="section-y bg-white" aria-labelledby="loai-can-ho-title">
           <div className="container-page">
-            <h2 id="loai-can-ho-title" className="q-label">Các loại căn hộ Imperia Sensa Park</h2>
-            <p className="q-lead">Năm dòng căn Studio, 1PN+, 2PN, 3PN và Duplex — xem layout, diện tích, công năng và ảnh căn hộ mẫu của từng loại, rồi tra cứu chi tiết 40 mã căn tầng điển hình.</p>
+            <h2 id="loai-can-ho-title" className="q-label">{tx("apartments.label", "Các loại căn hộ Imperia Sensa Park")}</h2>
+            <p className="q-lead">{tx("apartments.lead", "Năm dòng căn Studio, 1PN+, 2PN, 3PN và Duplex — xem layout, diện tích, công năng và ảnh căn hộ mẫu của từng loại, rồi tra cứu chi tiết 40 mã căn tầng điển hình.")}</p>
             <ApartmentTypes onLead={onLead} />
           </div>
         </section>
@@ -163,12 +162,15 @@ const CONTENT = {
 export default function SubPage({ path, onLead, onSubmit }) {
   const page = SUBPAGES.find((p) => p.path === path);
   const content = CONTENT[path];
+  /* H1 + đoạn dẫn ghi đè được theo domain: texts["page./vi-tri.h1"], texts["page./vi-tri.intro"] (mỗi dòng một đoạn) */
+  const h1 = tx(`page.${path}.h1`, page.h1);
+  const intro = txList(`page.${path}.intro`, content.intro);
 
   return (
     <>
       <Header onLead={onLead} />
       <main id="main-content" tabIndex={-1} className="park-detail">
-        <PageMasthead title={page.h1} label={page.name} intro={content.intro} onLead={onLead}
+        <PageMasthead title={h1} label={page.name} intro={intro} onLead={onLead}
           image={path==='/tien-ich'?'/assets/amenities/canhquan/1.optimized.webp':path==='/mat-bang'?'/assets/layout/sensa-a.optimized.webp':'/assets/overview.webp'}
           action={{href:'#noi-dung-chi-tiet',label:path==='/faq'?'Xem câu trả lời':'Khám phá chi tiết'}} />
         <div id="noi-dung-chi-tiet" className="park-topic-body">

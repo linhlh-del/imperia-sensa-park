@@ -1,5 +1,4 @@
 import { ParkOverview, ParkAmenities, ParkGallery, ParkResidences } from "./components/sections/ParkTemplate";
-import { trackEvent } from "./lib/analytics";
 import MotionVisibility from "./components/effects/MotionVisibility";
 import { Fragment, useEffect, useLayoutEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -30,7 +29,7 @@ import PhraseGlue from "./components/effects/PhraseGlue";
 import { SalesPolicy, HomeFaq } from "./components/sections/DecisionSections";
 import { hrefForSection, sectionForPath } from "./lib/sections";
 import { sendLead, validateLeadForm } from "./lib/lead";
-import { cmsTrack } from "./lib/cmsTracker";
+import { trackLead, trackPopupOpen, useRouteTracking } from "./lib/gtm";
 import { cmsLayout, site, t } from "./cms/content";
 import { HOME_SECTIONS } from "./cms/schema";
 import useSectionPaging from "./lib/useSectionPaging";
@@ -166,6 +165,8 @@ export default function App() {
   const [leadOpen, setLeadOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  /* virtual_page_view + pageview CMS: effect của App chạy sau RouteSeo → document.title đã cập nhật */
+  useRouteTracking();
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -204,8 +205,10 @@ export default function App() {
   /* form_type trên Sheet: "popup" (khách bấm nút) hoặc "popup_auto" (tự mở) */
   const [leadSource, setLeadSource] = useState("popup");
   const openLead = (from) => {
-    setLeadSource(typeof from === "string" ? from : "popup");
+    const formType = typeof from === "string" ? from : "popup";
+    setLeadSource(formType);
     setLeadOpen(true);
+    trackPopupOpen(formType);
     markPopupSeen();
   };
 
@@ -256,8 +259,9 @@ export default function App() {
       }
       return;
     }
-    cmsTrack("lead", form.dataset.formType);
-    trackEvent("generate_lead", { form_location: form.dataset.formType || "unknown" });
+    /* generate_lead (dataLayer) + lead (CMS) — CHỈ khi endpoint trả thành công */
+    const fd = new FormData(form);
+    trackLead({ formType: form.dataset.formType, apartmentType: fd.get("apartmentType") || "", leadId: result.id, phone: fd.get("phone") });
     setLeadOpen(false);
     navigate("/cam-on");
   };
